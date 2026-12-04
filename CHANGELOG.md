@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- A `net10.0` target for `SlackNet` and `SlackNet.AspNetCore`, alongside the existing `netstandard2.0` and `net8.0` targets.
+
 ## v0.20.1
 
 This release adds all the remaining Slack Web API methods, including the admin APIs for Enterprise organizations. It also starts reducing how much of SlackNet's public API depends on Newtonsoft.Json, and adds nullable annotations to Web API responses.
