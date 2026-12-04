@@ -11,7 +11,7 @@
     <PackageTags>Slack API RTM Events</PackageTags>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <Nullable>enable</Nullable>
-    <NoWarn>0618;1591;1701;1702;1812</NoWarn>
+    <NoWarn>0618;1591;1701;1702;1812;NU1510</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
