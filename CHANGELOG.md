@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- A rate limit response without a `Retry-After` header throws a `SlackRateLimitException` with no `RetryAfter`, instead of a `NullReferenceException`. `SlackApiClient` retries it after its default delay.
+
 ## v0.20.1
 
 This release adds all the remaining Slack Web API methods, including the admin APIs for Enterprise organizations. It also starts reducing how much of SlackNet's public API depends on Newtonsoft.Json, and adds nullable annotations to Web API responses.
