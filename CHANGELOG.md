@@ -22,6 +22,7 @@
 - `ListItemsApi.List` takes a view ID, to list only the items a list view shows, in its order.
 - `ManagedAppDeleted` event, which Slack sends to a manager app when one of its managed apps is deleted.
 - `ManagedAppPermissionType.SpecificUsers`, with user and user group IDs for `AppsManagedPermissionsApi.Set`, to let only the members and user groups you list interact with a managed app.
+- Rich text elements `RichTextCanvas`, `RichTextCanvasMessageUnfurl`, `RichTextCanvasUserMention`, `RichTextCitation` (with `CitationDetails`), `RichTextColor`, `RichTextFile`, `RichTextListRecordLink`, `RichTextMessageMention`, `RichTextSalesforceDataField`, `RichTextTag` (with `RichTextTagColor`), `RichTextWorkObjectMention` and `RichTextWorkflowMention`. These used to be read as `null`.
 - `RichTextChannel.TabId` and `FromLlm`, `RichTextUser.FromLlm`, `RichTextLink.FromLlm`, `IsSlackUrl` and `Truncated`, `RichTextDate.Timezone`, `Url` and `Fallback`, and `RichTextEmoji.Style`.
 - `RichTextInput.MinLines` and `MaxLines`, which set how many lines the input shows before scrolling.
 - `SlackbotFeedbackApi`, which lists the feedback people in an organization gave Slackbot, as `SlackbotFeedback`, with the rated conversation's `SlackbotFeedbackMessage`s when the person shared it.

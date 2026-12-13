@@ -5,6 +5,7 @@ using EasyAssertions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
+using SlackNet.Blocks;
 using SlackNet.Events;
 using SlackNet.Interaction;
 using SlackNet.WebApi;
@@ -108,6 +109,33 @@ public class SerializationTests
     {
         var result = Deserialize<InteractionRequest>(@"{ ""type"": ""message_action"" }");
         result.ShouldBeA<MessageShortcut>();
+    }
+
+    [Test]
+    public void SlackType_SharedByTypesWithDifferentBaseTypes_DeserializedAsTypeForContainer()
+    {
+        var result = Deserialize<RichTextBlock>(@"{
+            ""type"": ""rich_text"",
+            ""elements"": [
+                { ""type"": ""list_record"", ""file_id"": ""F1"" },
+                { ""type"": ""rich_text_section"", ""elements"": [{ ""type"": ""list_record"", ""file_id"": ""F2"" }] }
+            ]
+        }");
+
+        result.Elements[0].ShouldBeA<RichTextListRecord>()
+            .And.FileId.ShouldBe("F1");
+        result.Elements[1].ShouldBeA<RichTextSection>()
+            .And.Elements.ShouldBeASingular<RichTextListRecordLink>()
+            .And.FileId.ShouldBe("F2");
+    }
+
+    [Test]
+    public void SlackSubTypesWithSpecifiedTypePropertyAndNoType_CanBeDeserialized()
+    {
+        var result = Deserialize<RichTextSectionElement>(@"{ ""type"": ""citation"", ""details"": { ""citation_type"": ""web"", ""title"": ""foo"" } }");
+        result.ShouldBeA<RichTextCitation>()
+            .And.Details.ShouldBeA<WebCitationDetails>()
+            .And.Title.ShouldBe("foo");
     }
 
     [Test]
