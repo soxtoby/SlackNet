@@ -30,6 +30,10 @@ public interface ISlackbotSkillsApi
     /// </param>
     /// <param name="examplePrompt">May contain <c>{skill}</c>, which becomes the skill mention.</param>
     /// <param name="mcpServers">Apps the skill needs. Declaring an app doesn't grant access to it.</param>
+    /// <param name="customCategoryId">
+    /// An existing custom category ID from the caller's organization. Requires custom categories to be enabled for the caller.
+    /// Cannot be combined with <paramref name="category"/>.
+    /// </param>
     /// <param name="cancellationToken"></param>
     /// <returns>The created skill.</returns>
     Task<Skill> Create(
@@ -40,6 +44,7 @@ public interface ISlackbotSkillsApi
         string? category = null,
         string? examplePrompt = null,
         IEnumerable<McpServer>? mcpServers = null,
+        string? customCategoryId = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -76,12 +81,17 @@ public interface ISlackbotSkillsApi
     /// returned by a previous request's <see cref="SkillListResponse.ResponseMetadata"/>.
     /// Must be used with the same <paramref name="filter"/> and <paramref name="category"/>.
     /// </param>
+    /// <param name="customCategoryId">
+    /// Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller.
+    /// Cannot be combined with <paramref name="category"/>.
+    /// </param>
     /// <param name="cancellationToken"></param>
     Task<SkillListResponse> List(
         SkillListFilter? filter = null,
         string? category = null,
         int limit = 100,
         string? cursor = null,
+        string? customCategoryId = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -104,6 +114,10 @@ public interface ISlackbotSkillsApi
     /// Apps the skill needs. Replaces the whole list; send an empty list to clear.
     /// A skill's <see cref="Skill.McpServers"/> can be passed back, and only their <see cref="McpServer"/> properties are sent.
     /// </param>
+    /// <param name="customCategoryId">
+    /// An existing custom category ID from the caller's organization. Replaces the current category. Requires custom categories to be enabled for the caller.
+    /// Cannot be combined with <paramref name="category"/>; omit both to leave the category unchanged.
+    /// </param>
     /// <param name="cancellationToken"></param>
     /// <returns>The updated skill.</returns>
     Task<Skill> Update(
@@ -114,6 +128,7 @@ public interface ISlackbotSkillsApi
         string? category = null,
         string? examplePrompt = null,
         IEnumerable<McpServer>? mcpServers = null,
+        string? customCategoryId = null,
         CancellationToken cancellationToken = default);
 }
 
@@ -127,6 +142,7 @@ public class SlackbotSkillsApi(ISlackApiClient client) : ISlackbotSkillsApi
         string? category = null,
         string? examplePrompt = null,
         IEnumerable<McpServer>? mcpServers = null,
+        string? customCategoryId = null,
         CancellationToken cancellationToken = default
     ) =>
         (await client.Post<SkillResponse>("slackbot.skills.create", new Args
@@ -137,7 +153,8 @@ public class SlackbotSkillsApi(ISlackApiClient client) : ISlackbotSkillsApi
                 { "description", description },
                 { "category", category },
                 { "example_prompt", examplePrompt },
-                { "mcp_servers", ServerReferences(mcpServers) }
+                { "mcp_servers", ServerReferences(mcpServers) },
+                { "custom_category_id", customCategoryId }
             }, cancellationToken).ConfigureAwait(false))
         .Skill;
 
@@ -153,6 +170,7 @@ public class SlackbotSkillsApi(ISlackApiClient client) : ISlackbotSkillsApi
         string? category = null,
         int limit = 100,
         string? cursor = null,
+        string? customCategoryId = null,
         CancellationToken cancellationToken = default
     ) =>
         client.Post<SkillListResponse>("slackbot.skills.list", new Args
@@ -160,7 +178,8 @@ public class SlackbotSkillsApi(ISlackApiClient client) : ISlackbotSkillsApi
                 { "filter", filter },
                 { "category", category },
                 { "limit", limit },
-                { "cursor", cursor }
+                { "cursor", cursor },
+                { "custom_category_id", customCategoryId }
             }, cancellationToken);
 
     public async Task<Skill> Update(
@@ -171,6 +190,7 @@ public class SlackbotSkillsApi(ISlackApiClient client) : ISlackbotSkillsApi
         string? category = null,
         string? examplePrompt = null,
         IEnumerable<McpServer>? mcpServers = null,
+        string? customCategoryId = null,
         CancellationToken cancellationToken = default
     ) =>
         (await client.Post<SkillResponse>("slackbot.skills.update", new Args
@@ -181,7 +201,8 @@ public class SlackbotSkillsApi(ISlackApiClient client) : ISlackbotSkillsApi
                 { "description", description },
                 { "category", category },
                 { "example_prompt", examplePrompt },
-                { "mcp_servers", ServerReferences(mcpServers) }
+                { "mcp_servers", ServerReferences(mcpServers) },
+                { "custom_category_id", customCategoryId }
             }, cancellationToken).ConfigureAwait(false))
         .Skill;
 

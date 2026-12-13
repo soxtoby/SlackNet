@@ -43,6 +43,10 @@ public interface IAdminSlackbotSkillsApi
     /// returned by a previous request's <see cref="SkillListResponse.ResponseMetadata"/>.
     /// Keep all filters and sorting unchanged. Pages can be empty while a continuation remains; continue until <see cref="ResponseMetadata.NextCursor"/> is empty.
     /// </param>
+    /// <param name="customCategoryId">
+    /// Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller.
+    /// Cannot be combined with <paramref name="category"/>.
+    /// </param>
     /// <param name="cancellationToken"></param>
     Task<SkillListResponse> List(
         string? category = null,
@@ -53,6 +57,7 @@ public interface IAdminSlackbotSkillsApi
         SortDirection? sortDirection = null,
         int limit = 100,
         string? cursor = null,
+        string? customCategoryId = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -146,6 +151,7 @@ public class AdminSlackbotSkillsApi(ISlackApiClient client) : IAdminSlackbotSkil
         SortDirection? sortDirection = null,
         int limit = 100,
         string? cursor = null,
+        string? customCategoryId = null,
         CancellationToken cancellationToken = default
     ) =>
         client.Post<SkillListResponse>("admin.slackbot.skills.list", new Args
@@ -157,7 +163,8 @@ public class AdminSlackbotSkillsApi(ISlackApiClient client) : IAdminSlackbotSkil
                 { "sort", sort },
                 { "sort_dir", sortDirection },
                 { "limit", limit },
-                { "cursor", cursor }
+                { "cursor", cursor },
+                { "custom_category_id", customCategoryId }
             }, cancellationToken);
 
     public Task Publish(IEnumerable<string> skillIds, CancellationToken cancellationToken = default) =>
