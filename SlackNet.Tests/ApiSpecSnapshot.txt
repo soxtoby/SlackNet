@@ -857,6 +857,12 @@ apps.collaborators.remove arg user_id (required) {"type":"string","subtype":"use
 apps.collaborators.remove output warnings {"type":"array","items":{"type":"string"}}
 apps.connections.open arg token (required) {"type":"string","subtype":"auth"}
 apps.connections.open output url (required) {"type":"string","subtype":"auth"}
+apps.connectManager arg token (required) {"type":"string","subtype":"auth"}
+apps.connectManager arg app_id (required) {"schema":"app_id","type":"string"}
+apps.connectManager output signing_secret {"type":"string"}
+apps.disconnectManager arg token (required) {"type":"string","subtype":"auth"}
+apps.disconnectManager arg app_id (required) {"schema":"app_id","type":"string"}
+apps.disconnectManager output null
 apps.event.authorizations.list arg token (required) {"type":"string","subtype":"auth"}
 apps.event.authorizations.list arg event_context (required) {"type":"string"}
 apps.event.authorizations.list arg cursor {"type":"string"}
