@@ -66,6 +66,7 @@ public interface ISlackApiClient
     IAppsEventAuthorizationsApi AppsEventAuthorizations { get; }
     IAppsIconApi AppsIcon { get; }
     IAppsManagedPermissionsApi AppsManagedPermissions { get; }
+    IAppsManagedTeamAccessApi AppsManagedTeamAccess { get; }
     IAppsManifestApi AppsManifest { get; }
     IAppsUserConnectionApi AppsUserConnection { get; }
     IAssistantSearchApi AssistantSearch { get; }
@@ -333,6 +334,7 @@ public class SlackApiClient : ISlackApiClient
     public IAppsEventAuthorizationsApi AppsEventAuthorizations => new AppsEventAuthorizationsApi(this);
     public IAppsIconApi AppsIcon => new AppsIconApi(this);
     public IAppsManagedPermissionsApi AppsManagedPermissions => new AppsManagedPermissionsApi(this);
+    public IAppsManagedTeamAccessApi AppsManagedTeamAccess => new AppsManagedTeamAccessApi(this);
     public IAppsManifestApi AppsManifest => new AppsManifestApi(this, _jsonSettings);
     public IAppsUserConnectionApi AppsUserConnection => new AppsUserConnectionApi(this);
     public IAssistantSearchApi AssistantSearch => new AssistantSearchApi(this);

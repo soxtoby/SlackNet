@@ -439,6 +439,7 @@ public class ApiLintTests
         public IAppsEventAuthorizationsApi AppsEventAuthorizations { get; }
         public IAppsIconApi AppsIcon { get; }
         public IAppsManagedPermissionsApi AppsManagedPermissions { get; }
+        public IAppsManagedTeamAccessApi AppsManagedTeamAccess { get; }
         public IAppsManifestApi AppsManifest { get; }
         public IAppsUserConnectionApi AppsUserConnection { get; }
         public IAssistantSearchApi AssistantSearch { get; }

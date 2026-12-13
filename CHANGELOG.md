@@ -9,6 +9,7 @@
 - `AgentsConversationsApi.SetDiffView` takes a view key and name, to create keyed diffs with their own tabs.
 - `AgentView.Type`, `Name`, `PrUrl` and `OwnerBotUserId`.
 - `AppsApi.ConnectManager` and `DisconnectManager`, which connect an existing app to a manager app, returning its signing secret if the manager app may read it, and disconnect it.
+- `AppsApi.ManagedInstall`, which installs a managed app on behalf of a manager app and returns its tokens in `ManagedInstallResponse` and `ManagedAppTokens`, and `AppsManagedTeamAccessApi`, which revokes a managed app's access to workspaces in an org.
 - `AppsCollaboratorsApi`, which adds, lists and removes the collaborators of a managed app, with `AppCollaborator`.
 - `AppsManifestApi.Create` can generate an app-level token for the new app, returned in `AppCreationResponse.AppToken`, so it can connect over Socket Mode.
 - `AssistantSearchContextResponse.PageLimitReached`, which says when more results exist past the last page that can be fetched.

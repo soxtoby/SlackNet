@@ -880,6 +880,25 @@ apps.managed.permissions.set arg permissions (required) {"type":"string","enum":
 apps.managed.permissions.set arg user_ids {"type":"array","items":{"type":"string"}}
 apps.managed.permissions.set arg usergroup_ids {"type":"array","items":{"type":"string"}}
 apps.managed.permissions.set output {"schema":"app_acl"}
+apps.managed.teamAccess.revoke arg token (required) {"type":"string","subtype":"auth"}
+apps.managed.teamAccess.revoke arg app_id (required) {"schema":"app_id","type":"string"}
+apps.managed.teamAccess.revoke arg team_ids (required) {"type":"array","items":{"schema":"workspace_id"}}
+apps.managed.teamAccess.revoke arg exclude_future_workspaces {"type":"boolean","default":false}
+apps.managed.teamAccess.revoke output null
+apps.managedInstall arg token (required) {"type":"string","subtype":"auth"}
+apps.managedInstall arg app_id (required) {"schema":"app_id","type":"string"}
+apps.managedInstall arg team_id {"schema":"team_id","type":"string"}
+apps.managedInstall arg team_ids {"type":"array","items":{"schema":"workspace_id"}}
+apps.managedInstall arg exclude_future_workspaces {"type":"boolean","default":false}
+apps.managedInstall arg bot_scopes {"type":"array","items":{"type":"string"}}
+apps.managedInstall arg user_scopes {"type":"array","items":{"type":"string"}}
+apps.managedInstall arg request_approval {"type":"boolean","default":false}
+apps.managedInstall arg approval_request_reason {"type":"string"}
+apps.managedInstall output api_access_tokens {"type":"object","properties":{"app_level_token":{"type":"string"},"bot_access_token":{"type":"string"},"bot_refresh_token":{"type":"string"},"bot_token_expires_in":{"type":"integer"},"user_access_token":{"type":"string"},"user_refresh_token":{"type":"string"},"user_token_expires_in":{"type":"integer"}}}
+apps.managedInstall output app_id (required) {"schema":"app_id"}
+apps.managedInstall output signing_secret {"type":"string"}
+apps.managedInstall output team_id (required) {"schema":"team_id"}
+apps.managedInstall output team_ids {"type":"array","items":{"schema":"workspace_id"}}
 apps.manifest.create arg token (required) {"type":"string","subtype":"auth"}
 apps.manifest.create arg manifest (required) {"type":"string"}
 apps.manifest.create arg team_id {"schema":"workspace_id","type":"string"}
