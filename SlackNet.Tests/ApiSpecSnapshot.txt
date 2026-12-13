@@ -2158,6 +2158,27 @@ team.preferences.list output who_can_post_general (required) {"type":"string"}
 team.profile.get arg token (required) {"type":"string","subtype":"auth"}
 team.profile.get arg visibility {"type":"string","enum":["all","visible","hidden"]}
 team.profile.get output profile (required) {"type":"object","properties":{"fields":{"type":"array","items":{"schema":"team_profile_field"}},"sections":{"type":"array","items":{"schema":"section_metadata"}}}}
+todos.create arg token (required) {"type":"string","subtype":"auth"}
+todos.create arg title {"type":"string"}
+todos.create arg date_due {"type":"integer"}
+todos.create arg channel_id {"schema":"channel","subtype":"channel"}
+todos.create arg message_ts {"type":"string","subtype":"timestamp"}
+todos.create output todo (required) {"type":"object","required":["id","title","status","date_created","source_type"],"properties":{"id":{"type":"string"},"title":{"type":"string"},"status":{"type":"string","enum":["pending","completed","snoozed"]},"date_created":{"type":"integer"},"date_due":{"type":"integer"},"date_completed":{"type":"integer"},"date_snoozed_until":{"type":"integer"},"source_type":{"type":"string","enum":["message","file","manual","salesforce_task"]},"channel_id":{"schema":"channel"},"message_ts":{"type":"string","schema":"ts"},"permalink":{"type":"string"}}}
+todos.list arg token (required) {"type":"string","subtype":"auth"}
+todos.list arg status {"type":"string","default":"pending","enum":["pending","completed","snoozed","all"]}
+todos.list arg sort_by {"type":"string","default":"date_due","enum":["date_due","date_created"]}
+todos.list arg sort_direction {"type":"string","default":"asc","enum":["asc","desc"]}
+todos.list arg limit {"type":"integer","default":20}
+todos.list arg cursor {"type":"string"}
+todos.list output todos (required) {"type":"array","items":{"type":"object","required":["id","title","status","date_created","source_type"],"properties":{"id":{"type":"string"},"title":{"type":"string"},"status":{"type":"string","enum":["pending","completed","snoozed"]},"date_created":{"type":"integer"},"date_due":{"type":"integer"},"date_completed":{"type":"integer"},"date_snoozed_until":{"type":"integer"},"source_type":{"type":"string","enum":["message","file","manual","salesforce_task"]},"channel_id":{"schema":"channel"},"message_ts":{"type":"string","schema":"ts"},"permalink":{"type":"string"}}}}
+todos.list output response_metadata {"type":"object","properties":{"next_cursor":{"type":"string"}}}
+todos.update arg token (required) {"type":"string","subtype":"auth"}
+todos.update arg todo_id (required) {"type":"string"}
+todos.update arg status {"type":"string","enum":["pending","completed","snoozed"]}
+todos.update arg title {"type":"string"}
+todos.update arg date_due {"type":"integer"}
+todos.update arg date_snoozed_until {"type":"integer"}
+todos.update output todo (required) {"type":"object","required":["id","title","status","date_created","source_type"],"properties":{"id":{"type":"string"},"title":{"type":"string"},"status":{"type":"string","enum":["pending","completed","snoozed"]},"date_created":{"type":"integer"},"date_due":{"type":"integer"},"date_completed":{"type":"integer"},"date_snoozed_until":{"type":"integer"},"source_type":{"type":"string","enum":["message","file","manual","salesforce_task"]},"channel_id":{"schema":"channel"},"message_ts":{"type":"string","schema":"ts"},"permalink":{"type":"string"}}}
 tooling.tokens.rotate arg refresh_token (required) {"type":"string"}
 tooling.tokens.rotate output token (required) {"type":"string"}
 tooling.tokens.rotate output refresh_token (required) {"type":"string"}

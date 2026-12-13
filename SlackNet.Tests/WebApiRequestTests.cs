@@ -221,6 +221,17 @@ public class WebApiRequestTests
             """);
     }
 
+    [Test]
+    public async Task TodosApi_UpdateClearingDateDue_PostsZeroDateDue()
+    {
+        _http.ResponseJson = """{"ok":true,"todo":{"id":"T123","title":"","status":"pending","date_created":1752900000,"source_type":"manual"}}""";
+
+        await _sut.Todos.Update("T123", dateDue: new DateTime(2030, 1, 1, 0, 0, 0, DateTimeKind.Utc), clearDateDue: true);
+
+        _http.Body.ContainsKey("date_due").ShouldBe(true);
+        _http.Body.Value<long>("date_due").ShouldBe(0L);
+    }
+
 
     class RecordingHttp(SlackJsonSettings jsonSettings) : IHttp
     {

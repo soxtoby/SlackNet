@@ -1082,6 +1082,7 @@ public abstract class FactorySlackHandlerConfigurationTests<TConfig> : SlackServ
         public ITeamBillingApi TeamBilling { get; }
         public ITeamPreferencesApi TeamPreferences { get; }
         public ITeamProfileApi TeamProfile { get; }
+        public ITodosApi Todos { get; }
         public IToolingApi Tooling { get; }
         public IUserGroupsApi UserGroups { get; }
         public IUserGroupUsersApi UserGroupUsers { get; }

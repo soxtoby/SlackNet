@@ -310,6 +310,9 @@ public class ApiLintTests
             { typeof(SkillAutoEnabledPermissionType), _ => SkillAutoEnabledPermissionType.Everyone },
             { typeof(TeamDiscoverability), _ => TeamDiscoverability.Open },
             { typeof(TeamDiscoverability?), _ => null },
+            { typeof(TodoStatus?), _ => null },
+            { typeof(TodoListStatus?), _ => null },
+            { typeof(TodoSort?), _ => null },
             { typeof(IEnumerable<McpServer>), _ => Enumerable.Empty<McpServer>() },
             { typeof(IEnumerable<AgentCommand>), _ => Enumerable.Empty<AgentCommand>() },
             { typeof(CodeChannelProperties), _ => null },
@@ -491,6 +494,7 @@ public class ApiLintTests
         public ITeamBillingApi TeamBilling { get; }
         public ITeamPreferencesApi TeamPreferences { get; }
         public ITeamProfileApi TeamProfile { get; }
+        public ITodosApi Todos { get; }
         public IToolingApi Tooling { get; }
         public IUserGroupsApi UserGroups { get; }
         public IUserGroupUsersApi UserGroupUsers { get; }
