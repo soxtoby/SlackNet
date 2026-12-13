@@ -58,7 +58,7 @@ admin.apps.approve arg team_id {"schema":"team_id"}
 admin.apps.approve arg enterprise_id {"schema":"enterprise_id"}
 admin.apps.approve arg user_scopes {"type":"string"}
 admin.apps.approve arg bot_scopes {"type":"string"}
-admin.apps.approve output null
+admin.apps.approve output ok (required) {"type":"boolean"}
 admin.apps.approved.list arg token (required) {"type":"string","subtype":"auth"}
 admin.apps.approved.list arg limit {"type":"integer","default":100}
 admin.apps.approved.list arg cursor {"type":"string"}
@@ -317,7 +317,7 @@ admin.conversations.restrictAccess.removeGroup arg channel_id (required) {"schem
 admin.conversations.restrictAccess.removeGroup output ok (required) {"type":"boolean"}
 admin.conversations.search arg token (required) {"type":"string","subtype":"auth"}
 admin.conversations.search arg team_ids {"type":"array","items":{"type":"string"}}
-admin.conversations.search arg connected_team_ids {"type":"array","items":{"type":"string"}}
+admin.conversations.search arg connected_team_ids {"type":"array","items":{"type":"string"},"is_resource":false}
 admin.conversations.search arg query {"type":"string"}
 admin.conversations.search arg limit {"type":"integer","default":10}
 admin.conversations.search arg cursor {"type":"string"}
@@ -845,8 +845,8 @@ apps.uninstall arg token (required) {"type":"string","subtype":"auth"}
 apps.uninstall arg client_id (required) {"type":"string"}
 apps.uninstall arg client_secret (required) {"type":"string","subtype":"password"}
 apps.uninstall output uninstalled (required) {"type":"boolean"}
-apps.user.connection.update arg token (required) {"type":"string","subtype":"auth","allow":["granular_bot","oauth"]}
-apps.user.connection.update arg user_id (required) {"type":"string","logged":true,"schema":"user_id"}
+apps.user.connection.update arg token (required) {"type":"string","subtype":"auth"}
+apps.user.connection.update arg user_id (required) {"type":"string","schema":"user_id"}
 apps.user.connection.update arg status (required) {"type":"string","enum":["connected","disconnected"]}
 apps.user.connection.update output null
 assistant.search.context arg token (required) {"type":"string","subtype":"auth","org_app":{"allowed":true,"derive_team_context_from":"token"}}
@@ -1061,22 +1061,22 @@ chat.postEphemeral output message_ts (required) {"type":"string"}
 chat.postMessage arg token (required) {"type":"string","subtype":"auth"}
 chat.postMessage arg as_user {"type":"boolean"}
 chat.postMessage arg attachments {"anyOf":[{"type":"string","subtype":"attachments"},{"type":"boolean"},{"type":"null"}]}
-chat.postMessage arg blocks {"anyOf":[{"type":"string"},{"type":"null"}]}
+chat.postMessage arg blocks {"type":"string"}
 chat.postMessage arg channel (required) {"type":"string","subtype":"channel"}
 chat.postMessage arg current_draft_last_updated_ts {"type":"string"}
-chat.postMessage arg icon_emoji {"anyOf":[{"type":"string"},{"type":"null"}]}
-chat.postMessage arg icon_url {"anyOf":[{"type":"string"},{"type":"null"}]}
+chat.postMessage arg icon_emoji {"type":"string"}
+chat.postMessage arg icon_url {"type":"string"}
 chat.postMessage arg link_names {"type":"boolean"}
 chat.postMessage arg markdown_text {"type":"string"}
-chat.postMessage arg metadata {"anyOf":[{"type":"string"},{"type":"null"}]}
+chat.postMessage arg metadata {"type":"string"}
 chat.postMessage arg mrkdwn {"default":"true","type":"boolean"}
-chat.postMessage arg parse {"anyOf":[{"type":"string"},{"type":"null"}]}
+chat.postMessage arg parse {"type":"string"}
 chat.postMessage arg reply_broadcast {"type":"boolean"}
-chat.postMessage arg text {"anyOf":[{"type":"string"},{"type":"null"}]}
-chat.postMessage arg thread_ts {"anyOf":[{"type":"string"},{"type":"null"}]}
+chat.postMessage arg text {"type":"string"}
+chat.postMessage arg thread_ts {"type":"string"}
 chat.postMessage arg unfurl_links {"type":"boolean"}
 chat.postMessage arg unfurl_media {"type":"boolean"}
-chat.postMessage arg username {"anyOf":[{"type":"string"},{"type":"null"}]}
+chat.postMessage arg username {"type":"string"}
 chat.postMessage arg unfurl_app_links {"type":"boolean"}
 chat.postMessage output channel (required) {"schema":"channel"}
 chat.postMessage output ts (required) {"schema":"ts"}
@@ -1105,7 +1105,7 @@ chat.scheduleMessage arg text {"type":"string"}
 chat.scheduleMessage arg thread_ts {"type":"string"}
 chat.scheduleMessage arg unfurl_links {"type":"boolean"}
 chat.scheduleMessage arg unfurl_media {"type":"boolean"}
-chat.scheduleMessage arg metadata {"anyOf":[{"type":"string"},{"type":"null"}]}
+chat.scheduleMessage arg metadata {"type":"string"}
 chat.scheduleMessage output channel (required) {"schema":"channel"}
 chat.scheduleMessage output post_at (required) {"type":"integer"}
 chat.scheduleMessage output scheduled_message_id (required) {"type":"string"}
@@ -1313,6 +1313,7 @@ conversations.replies output has_more {"type":"boolean"}
 conversations.replies output messages (required) {"type":"array","items":{"schema":"message"}}
 conversations.replies output latest_updates {"type":"object"}
 conversations.replies output unchanged_messages {"type":"array","items":{"schema":"ts"}}
+conversations.replies output response_metadata {"type":"object","properties":{"next_cursor":{"type":"string"},"messages":{"type":"array","items":{"type":"string"}},"warnings":{"type":"array","items":{"type":"string"}}}}
 conversations.requestSharedInvite.approve arg token (required) {"type":"string","subtype":"auth"}
 conversations.requestSharedInvite.approve arg invite_id (required) {"schema":"invite_id"}
 conversations.requestSharedInvite.approve arg is_external_limited {"type":"boolean"}
@@ -1651,7 +1652,7 @@ oauth.v2.user.access arg grant_type {"type":"string"}
 oauth.v2.user.access arg refresh_token {"type":"string"}
 oauth.v2.user.access arg assertion {"type":"string"}
 oauth.v2.user.access output access_token (required) {"type":"string"}
-oauth.v2.user.access output token_type (required) {"type":"string","enum":["user"]}
+oauth.v2.user.access output token_type (required) {"type":"string","enum":["Bearer"]}
 oauth.v2.user.access output scope {"type":"string"}
 oauth.v2.user.access output user_id (required) {"type":"string","subtype":"user"}
 oauth.v2.user.access output app_id (required) {"type":"string","subtype":"app"}
@@ -1846,6 +1847,7 @@ slackbot.skills.create arg example_prompt {"type":"string"}
 slackbot.skills.create arg mcp_servers {"type":"array","items":{"type":"object","required":["service_type"],"properties":{"service_type":{"type":"string"},"app_id":{"type":"string"},"server_id":{"type":"string"},"permission_namespace":{"type":"string"}}}}
 slackbot.skills.create arg custom_category_id {"type":"string"}
 slackbot.skills.create output skill (required) {"type":"object","required":["id","type","display_name","name","description","category","example_prompt","instructions","visibility","is_official","access","mcp_servers","usage_count","library_count","creator_id","date_created","date_updated","permalink"],"properties":{"id":{"type":"string"},"type":{"type":"string","enum":["canvas","builtin"]},"display_name":{"type":"string"},"name":{"type":["string","null"]},"description":{"type":["string","null"]},"category":{"anyOf":[{"type":"string","enum":["communication","customer_support","data_and_analytics","engineering","product_management","productivity","professional_development","project_management","sales","system","team_management","other"]},{"type":"null"}]},"example_prompt":{"type":["string","null"]},"instructions":{"type":["string","null"]},"visibility":{"anyOf":[{"type":"string","enum":["invite_only","anyone_can_view","anyone_can_edit"]},{"type":"null"}]},"is_official":{"type":"boolean"},"access":{"type":["string","null"],"enum":["read","comment","write","owner"]},"mcp_servers":{"type":"array","items":{"type":"object","required":["service_type","display_name","is_available"],"properties":{"service_type":{"type":"string"},"app_id":{"type":"string"},"server_id":{"type":"string"},"permission_namespace":{"type":"string"},"display_name":{"type":["string","null"]},"is_available":{"type":"boolean"}}}},"usage_count":{"type":["integer","null"]},"library_count":{"type":["integer","null"]},"creator_id":{"type":["string","null"]},"date_created":{"type":["integer","null"]},"date_updated":{"type":["integer","null"]},"permalink":{"type":"string"}}}
+slackbot.skills.create output enabled_for_app_id {"type":"string","subtype":"app"}
 slackbot.skills.delete arg token (required) {"type":"string","subtype":"auth"}
 slackbot.skills.delete arg skill_id (required) {"type":"string"}
 slackbot.skills.info arg token (required) {"type":"string","subtype":"auth"}
