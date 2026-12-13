@@ -14,6 +14,7 @@
 - `AppsManifestApi.Create` can generate an app-level token for the new app, returned in `AppCreationResponse.AppToken`, so it can connect over Socket Mode.
 - `AppsUserConnectionApi.BulkUpdate`, which updates the connection status between your app and many users in one call, returning `UserConnectionBulkUpdateResponse` with `UserConnectionUpdateFailure`s, and `RequestAuth`, which opens or updates Slack's standardized authentication modal for an `AuthProvider`.
 - `AssistantSearchContextResponse.PageLimitReached`, which says when more results exist past the last page that can be fetched.
+- `AuthProviderBlock`, which shows an authentication provider's icon, name and connection state, with Connect and Disconnect buttons, in modals and Home tabs.
 - `BookmarksApi.List` can include folders, as `BookmarkType.LocalFolder` bookmarks, with `Bookmark.ParentId` for the bookmarks in them.
 - `Button.AgentPrompt` and `AgentPromptDisplay`, which send a prompt to Slackbot when the button is clicked.
 - `Button.VisibleToUserIds` and `CheckboxGroup.VisibleToUserIds`, which show the element only to the users you list.
