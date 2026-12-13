@@ -57,8 +57,14 @@ public interface IListItemsApi
     /// <param name="listId">ID of the List.</param>
     /// <param name="cursor">Next cursor for pagination.</param>
     /// <param name="archived">Boolean indicating whether archived items or normal items should be returned.</param>
+    /// <param name="viewId">
+    /// ID of a <see cref="ListView"/> on the list. Returns only the items that view shows, in its order: its filters, sorts and completed-items setting apply, and subtasks are left out.
+    /// Page with <paramref name="cursor"/> as usual; a cursor from one view does not work for another or without <paramref name="viewId"/>.
+    /// Can't be combined with <paramref name="archived"/>.
+    /// Pages are positions in the view when each is read, so items that change between pages can be skipped or repeated.
+    /// </param>
     /// <param name="cancellationToken"></param>
-    Task<ListItemsResponse> List(string listId, string? cursor = null, bool archived = false, CancellationToken cancellationToken = default);
+    Task<ListItemsResponse> List(string listId, string? cursor = null, bool archived = false, string? viewId = null, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Get a row from a List.
@@ -118,13 +124,15 @@ public class ListItemsApi(ISlackApiClient client) : IListItemsApi
                 },
             cancellationToken);
 
-    public Task<ListItemsResponse> List(string listId, string? cursor = null, bool archived = false, CancellationToken cancellationToken = default) =>
+    public Task<ListItemsResponse> List(string listId, string? cursor = null, bool archived = false, string? viewId = null, CancellationToken cancellationToken = default) =>
         client.Post<ListItemsResponse>("slackLists.items.list",
             new Args
                 {
                     { "list_id", listId },
                     { "cursor", cursor },
-                    { "archived", archived }
+                    // Slack fails a call that combines view_id with archived, so archived is only sent when it's true.
+                    { "archived", archived ? true : null },
+                    { "view_id", viewId }
                 },
             cancellationToken);
 

@@ -146,6 +146,17 @@ public class WebApiRequestTests
     }
 
     [Test]
+    public async Task ListItemsApi_ListView_DoesNotPostArchived()
+    {
+        _http.ResponseJson = """{"ok":true,"items":[]}""";
+
+        await _sut.ListItems.List("F123", viewId: "View123");
+
+        _http.Body.Value<string>("view_id").ShouldBe("View123");
+        _http.Body.ContainsKey("archived").ShouldBe(false);
+    }
+
+    [Test]
     public async Task AgentsConversationsApi_SetHtmlViewWithCspResourceDomains_PostsThemInCsp()
     {
         _http.ResponseJson = """{"ok":true,"view_id":"Ct123","type":"html"}""";

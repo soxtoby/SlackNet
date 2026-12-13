@@ -1936,6 +1936,7 @@ slackLists.items.list arg limit {"type":"integer","default":5000}
 slackLists.items.list arg cursor {"type":"string"}
 slackLists.items.list arg archived {"type":"boolean","default":false}
 slackLists.items.list arg include_list {"type":"boolean","default":false}
+slackLists.items.list arg view_id {"type":"string"}
 slackLists.items.list output items (required) {"type":"array","items":{"schema":"list_item"}}
 slackLists.items.list output response_metadata {"schema":"response_metadata_new"}
 slackLists.items.list output list {"schema":""}
