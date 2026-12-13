@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.20.2
+
 ### Added
 - `AdminAnalyticsChannelsApi`, which gets an organization's or workspace's daily channel activity metrics and channel metadata, as `ChannelActivity` and `ChannelMetadata`, filtered by `AnalyticsChannelPrivacy`.
 - `AdminAnalyticsMembersApi`, which gets an organization's or workspace's daily member activity metrics and member profile metadata, as `MemberActivity` and `MemberMetadata`, filtered by `AnalyticsMemberType`. Its `Activity` and `Metadata` together replace `AdminAnalyticsApi.GetMemberAnalytics`.
