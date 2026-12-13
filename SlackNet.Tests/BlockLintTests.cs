@@ -25,7 +25,8 @@ public class BlockLintTests
     static readonly HashSet<string> ExcludedBlockElements =
         [
             "button",
-            "image"
+            "image",
+            "workflow_button"
         ];
 
     [Test]
@@ -52,7 +53,8 @@ public class BlockLintTests
 
     private static readonly HashSet<string> ExcludedActionElements =
         [
-            "file_input"
+            "file_input",
+            "workflow_button" // Runs a workflow instead of sending a block action
         ];
 
     [Test]

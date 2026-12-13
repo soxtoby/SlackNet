@@ -33,6 +33,7 @@
 - `TimePicker.Timezone`, which shows users the time zone the time is in, and is passed back in `TimePickerValue.Timezone` when a modal is submitted.
 - `TodosApi`, which creates, lists and updates the calling user's to-dos, as `Todo`s with a `TodoStatus` and `TodoSourceType`, filtered by `TodoListStatus` and sorted by `TodoSort`.
 - `UserConnectionStatusRequested` event, which Slack sends when it has no record of whether a user is connected to your app, so you can report their status with `AppsUserConnectionApi.Update` or `BulkUpdate`.
+- `WorkflowButton` element, which runs a workflow's link trigger with `ButtonWorkflow`, `WorkflowLinkTrigger` and `TriggerInputParameter`s.
 
 ### Changed
 - `PullRequestStatus.Draft` sends `draft`, which Slack now accepts, instead of an empty string, which now clears the status. Use `PullRequestStatus.None` to clear it.
