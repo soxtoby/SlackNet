@@ -810,7 +810,9 @@ apps.icon.set arg url {"type":"string"}
 apps.icon.set output null
 apps.managed.permissions.set arg token (required) {"type":"string","subtype":"auth"}
 apps.managed.permissions.set arg app_id (required) {"schema":"app_id"}
-apps.managed.permissions.set arg permissions (required) {"type":"string","enum":["everyone","app_owner"]}
+apps.managed.permissions.set arg permissions (required) {"type":"string","enum":["everyone","app_owner","specific_users"]}
+apps.managed.permissions.set arg user_ids {"type":"array","items":{"type":"string"}}
+apps.managed.permissions.set arg usergroup_ids {"type":"array","items":{"type":"string"}}
 apps.managed.permissions.set output {"schema":"app_acl"}
 apps.manifest.create arg token (required) {"type":"string","subtype":"auth"}
 apps.manifest.create arg manifest (required) {"type":"string"}

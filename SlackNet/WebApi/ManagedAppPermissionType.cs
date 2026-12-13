@@ -15,5 +15,10 @@ public enum ManagedAppPermissionType
     /// <summary>
     /// Only the app's owner can interact with the app.
     /// </summary>
-    AppOwner
+    AppOwner,
+
+    /// <summary>
+    /// Only the members and user groups you list can interact with the app.
+    /// </summary>
+    SpecificUsers
 }

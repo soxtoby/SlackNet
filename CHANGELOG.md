@@ -6,6 +6,7 @@
 - `AgentsConversationsApi.SetListView`, `SetPullRequestView` and `SetHtmlFileView`, which attach a Slack List, a GitHub pull request or an uploaded HTML file to a code channel as a view, with `AgentViewType.List` and `AgentViewType.PullRequest`, and `AgentViewResponse.PrUrl` and `ListId`.
 - `AgentsConversationsApi.SetDiffView` takes a view key and name, to create keyed diffs with their own tabs.
 - `AgentView.Type`, `Name`, `PrUrl` and `OwnerBotUserId`.
+- `ManagedAppPermissionType.SpecificUsers`, with user and user group IDs for `AppsManagedPermissionsApi.Set`, to let only the members and user groups you list interact with a managed app.
 
 ### Changed
 - `PullRequestStatus.Draft` sends `draft`, which Slack now accepts, instead of an empty string, which now clears the status. Use `PullRequestStatus.None` to clear it.
