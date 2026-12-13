@@ -35,6 +35,7 @@ public class BlockLintTests
             .Where(t =>
                 !t.IsAssignableTo(typeof(BlockAction)) // BlockActions themselves are excluded
                 && t != typeof(BlockOptionsRequest) // BlockOptionsRequest is sent from Slack
+                && t != typeof(ViewResponseUrl) // ViewResponseUrl is sent from Slack
                 && t != typeof(EntityActionButton) // These just trigger a ButtonAction
                 && t.GetProperty("ActionId") != null
                 && !t.IsAbstract)

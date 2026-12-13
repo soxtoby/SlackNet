@@ -1,4 +1,6 @@
 #nullable disable
+using System.Collections.Generic;
+using SlackNet.Blocks;
 using SlackNet.WebApi;
 
 namespace SlackNet.Interaction;
@@ -21,4 +23,33 @@ public class ViewSubmission : InteractionRequest
     /// Present when a comment is posted or edited in a Work Object flexpane, to allow the app to acknowledge the action via <see cref="IEntityApi.AcknowledgeCommentAction"/>.
     /// </summary>
     public string TriggerId { get; set; }
+
+    /// <summary>
+    /// Response URLs for the select menus in the view that have <see cref="ConversationSelectMenu.ResponseUrlEnabled"/> or <see cref="ChannelSelectMenu.ResponseUrlEnabled"/> set,
+    /// used to send message responses to the conversations the user selected.
+    /// </summary>
+    public IList<ViewResponseUrl> ResponseUrls { get; set; } = [];
+}
+
+public class ViewResponseUrl
+{
+    /// <summary>
+    /// The ID of the block containing the select menu.
+    /// </summary>
+    public string BlockId { get; set; }
+
+    /// <summary>
+    /// The ID of the select menu.
+    /// </summary>
+    public string ActionId { get; set; }
+
+    /// <summary>
+    /// The ID of the conversation the response URL will publish to.
+    /// </summary>
+    public string ChannelId { get; set; }
+
+    /// <summary>
+    /// The URL to send message responses to.
+    /// </summary>
+    public string ResponseUrl { get; set; }
 }
