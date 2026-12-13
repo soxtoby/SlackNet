@@ -123,12 +123,25 @@ public class WebApiRequestTests
     }
 
     [Test]
-    public async Task AgentsConversationsApi_SetPropertiesWithDraftPullRequest_PostsOnlyEmptyPullRequestStatus()
+    public async Task AgentsConversationsApi_SetPropertiesWithNoPullRequestStatus_PostsOnlyEmptyPullRequestStatus()
     {
-        await _sut.AgentsConversations.SetProperties("C123", new CodeChannelProperties { PrStatus = PullRequestStatus.Draft });
+        await _sut.AgentsConversations.SetProperties("C123", new CodeChannelProperties { PrStatus = PullRequestStatus.None });
 
         _http.Request.RequestUri.AbsolutePath.ShouldBe("/api/agents.conversations.setProperties");
         JToken.DeepEquals(_http.Body["code_channel"], JObject.Parse("""{ "pr_status": "" }"""))
+            .ShouldBe(true);
+    }
+
+    [Test]
+    public async Task AgentsConversationsApi_SetPropertiesWithRemovedPullRequestProperties_DoesNotPostThem()
+    {
+#pragma warning disable CS0618 // Slack fails the call if these obsolete properties are sent
+        var codeChannel = new CodeChannelProperties { Branch = "main", PrNumber = 42, PrUrl = "https://github.com/borant/billing/pull/42", PrTitle = "Fix", CiUrl = "https://ci", CiState = "success" };
+#pragma warning restore CS0618
+
+        await _sut.AgentsConversations.SetProperties("C123", codeChannel);
+
+        JToken.DeepEquals(_http.Body["code_channel"], JObject.Parse("""{ "branch": "main" }"""))
             .ShouldBe(true);
     }
 

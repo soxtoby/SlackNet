@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+using Newtonsoft.Json;
 
 namespace SlackNet;
 
@@ -38,31 +40,42 @@ public class CodeChannelProperties
     /// <summary>
     /// Pull request number.
     /// </summary>
+    [Obsolete(RemovedPullRequestProperty)]
+    [JsonIgnore]
     public int? PrNumber { get; set; }
 
     /// <summary>
     /// URL of the pull request.
     /// </summary>
+    [Obsolete(RemovedPullRequestProperty)]
+    [JsonIgnore]
     public string? PrUrl { get; set; }
 
     /// <summary>
     /// Title of the pull request.
     /// </summary>
+    [Obsolete(RemovedPullRequestProperty)]
+    [JsonIgnore]
     public string? PrTitle { get; set; }
 
     /// <summary>
-    /// The pull request status displayed for the channel as a whole.
+    /// The PR status of the channel as a whole, a rollup of all of its pull requests. Your app sets it; Slack never changes it.
+    /// To show a pull request itself, add a pull request view with <see cref="WebApi.IAgentsConversationsApi.SetPullRequestView"/>.
     /// </summary>
     public PullRequestStatus? PrStatus { get; set; }
 
     /// <summary>
     /// URL to the CI pipeline run.
     /// </summary>
+    [Obsolete(RemovedCiProperty)]
+    [JsonIgnore]
     public string? CiUrl { get; set; }
 
     /// <summary>
     /// State of the CI pipeline (e.g. pending, success, failure).
     /// </summary>
+    [Obsolete(RemovedCiProperty)]
+    [JsonIgnore]
     public string? CiState { get; set; }
 
     /// <summary>
@@ -96,37 +109,45 @@ public class CodeChannelProperties
     /// When the channel is archived with a summary message, this property is also set to record where the summary lives so clients can fetch it.
     /// </summary>
     public SummaryMessage? SummaryMessage { get; set; }
+
+    private const string RemovedPullRequestProperty = "Slack no longer accepts this property, so it isn't sent. To show a pull request, use IAgentsConversationsApi.SetPullRequestView.";
+    private const string RemovedCiProperty = "Slack no longer accepts this property, so it isn't sent. Use ContextBarItems instead.";
 }
 
 /// <summary>
-/// The pull request status displayed for a code channel as a whole.
+/// The PR status of a code channel as a whole, a rollup of all of its pull requests.
 /// </summary>
 public enum PullRequestStatus
 {
     /// <summary>
-    /// The pull request is a draft. No status is displayed.
+    /// The open pull requests are drafts.
     /// </summary>
-    [EnumMember(Value = "")] Draft,
+    Draft,
 
     /// <summary>
-    /// The pull request is ready for review.
+    /// A pull request is ready for review.
     /// </summary>
     Open,
 
     /// <summary>
-    /// A reviewer requested changes, checks are failing, or the pull request has merge conflicts.
+    /// An open pull request needs the user, for example because a reviewer requested changes, checks are failing, or it has merge conflicts.
     /// </summary>
     Blocked,
 
     /// <summary>
-    /// The pull request is merged.
+    /// The work has merged and no pull request is still open.
     /// </summary>
     Merged,
 
     /// <summary>
-    /// The pull request is closed without being merged.
+    /// Every pull request was closed without merging.
     /// </summary>
-    Closed
+    Closed,
+
+    /// <summary>
+    /// Clears the status.
+    /// </summary>
+    [EnumMember(Value = "")] None
 }
 
 /// <summary>
