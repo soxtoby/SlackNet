@@ -19,6 +19,7 @@
 - `SlackbotFeedbackApi`, which lists the feedback people in an organization gave Slackbot, as `SlackbotFeedback`, with the rated conversation's `SlackbotFeedbackMessage`s when the person shared it.
 - `SlackbotSkillsApi.Create`, `Update` and `List`, and `AdminSlackbotSkillsApi.List`, take a custom category ID, to put skills in, or filter them by, one of your organization's custom categories.
 - `SlackbotSkillsApi.List` and `SlackbotSkillsLibraryApi.Add` and `Remove` take an agent app's ID, to list or turn skills on or off for that agent, with `SkillListResponse.AppId`.
+- `SlackbotTracesApi`, which lists Slackbot's traces in an organization as OTLP JSON in `SlackbotTraceListResponse.TracesData`, ready to post to an OpenTelemetry collector.
 - `ManagedAppPermissionType.SpecificUsers`, with user and user group IDs for `AppsManagedPermissionsApi.Set`, to let only the members and user groups you list interact with a managed app.
 - `UserConnectionStatusRequested` event, which Slack sends when it has no record of whether a user is connected to your app, so you can report their status with `AppsUserConnectionApi.Update` or `BulkUpdate`.
 

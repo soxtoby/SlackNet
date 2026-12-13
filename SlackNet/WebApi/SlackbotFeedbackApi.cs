@@ -11,7 +11,8 @@ public interface ISlackbotFeedbackApi
     /// List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept.
     /// </summary>
     /// <remarks>
-    /// <see cref="SlackbotFeedback.UniqueId"/> matches the <c>gen_ai.slack.unique_id</c> span attribute of Slackbot's traces and identifies the exact turn that was rated.
+    /// To match feedback to a trace from <see cref="ISlackbotTracesApi.List"/>:
+    /// <see cref="SlackbotFeedback.UniqueId"/> matches the <c>gen_ai.slack.unique_id</c> span attribute and identifies the exact turn that was rated.
     /// <see cref="SlackbotFeedback.ConversationId"/> matches the <c>gen_ai.conversation.id</c> span attribute and identifies the conversation, which can contain many turns.
     /// See the <a href="https://docs.slack.dev/reference/methods/slackbot.feedback.list/">Slack documentation</a> for more information.
     /// </remarks>
