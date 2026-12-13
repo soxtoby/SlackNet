@@ -73,7 +73,7 @@ class Http(Func<HttpClient> getHttpClient, SlackJsonSettings jsonSettings, ILogg
         if (!response.IsSuccessStatusCode)
             response.Dispose(); // Release the connection, since the response won't be returned
         if ((int)response.StatusCode == 429) // TODO use the enum when TooManyRequests becomes available
-            throw new SlackRateLimitException(response.Headers.RetryAfter.Delta);
+            throw new SlackRateLimitException(response.Headers.RetryAfter?.Delta);
         response.EnsureSuccessStatusCode();
 
         return response;
