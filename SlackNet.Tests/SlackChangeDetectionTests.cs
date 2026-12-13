@@ -5,6 +5,7 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using EasyAssertions;
 using Newtonsoft.Json;
@@ -68,6 +69,44 @@ public class SlackChangeDetectionTests
     private static readonly string[] MissingEventExceptions = [
             "star_added", // Deprecated with stars API
             "star_removed", // Deprecated with stars API
+        ];
+
+    [Test]
+    public async Task MissingBlocks()
+    {
+        using var http = new HttpClient();
+        var indexes = await Task.WhenAll(
+            new[] { "blocks", "block-elements", "composition-objects" }
+                .Select(index => http.GetStringAsync($"https://docs.slack.dev/reference/block-kit/{index}.md")));
+        var pageUrls = indexes
+            .SelectMany(index => BlockKitPageLink.Matches(index).Select(m => m.Value))
+            .ToHashSet();
+        var pages = await Task.WhenAll(pageUrls.Select(http.GetStringAsync));
+        var blockKitTypes = pages
+            .SelectMany(page => BlockKitTypeRow.Matches(page))
+            .SelectMany(row => BlockKitTypeIdentifier.Matches(row.Groups["description"].Value))
+            .Select(identifier => identifier.Groups["identifier"].Value.Replace(@"\_", "_"))
+            .Where(identifier => identifier != "type")
+            .ToHashSet();
+        blockKitTypes.ShouldNotBeEmpty();
+
+        var implementedBlockKitTypes = typeof(Blocks.Block).Assembly.ExportedTypes
+            .Where(t => t.Namespace == typeof(Blocks.Block).Namespace)
+            .Select(t => t.GetTypeInfo().SlackType());
+
+        blockKitTypes
+            .Except(MissingBlockExceptions)
+            .Except(implementedBlockKitTypes)
+            .ShouldBeEmpty();
+    }
+
+    private static readonly Regex BlockKitPageLink = new(@"https://docs\.slack\.dev/reference/block-kit/[a-z-]+/[a-z0-9-]+\.md");
+    private static readonly Regex BlockKitTypeRow = new(@"^`type`\r?\n\r?\n[^\r\n]+\r?\n\r?\n(?<description>[^\r\n]+)", RegexOptions.Multiline);
+    private static readonly Regex BlockKitTypeIdentifier = new(@"[`""](?<identifier>[a-z\\_]+)[`""]");
+
+    private static readonly string[] MissingBlockExceptions = [
+            "icon", // SlackIcon, which has a fixed Type instead of a SlackType
+            "url", // UrlSource, which has a fixed Type instead of a SlackType
         ];
 
     /// <summary>
