@@ -929,6 +929,16 @@ apps.uninstall arg token (required) {"type":"string","subtype":"auth"}
 apps.uninstall arg client_id (required) {"type":"string"}
 apps.uninstall arg client_secret (required) {"type":"string","subtype":"password"}
 apps.uninstall output uninstalled (required) {"type":"boolean"}
+apps.user.connection.bulkUpdate arg token (required) {"type":"string","subtype":"auth"}
+apps.user.connection.bulkUpdate arg connected_user_ids {"type":"array","items":{"schema":"user_id"}}
+apps.user.connection.bulkUpdate arg disconnected_user_ids {"type":"array","items":{"schema":"user_id"}}
+apps.user.connection.bulkUpdate output changed_user_ids (required) {"type":"array","items":{"schema":"user_id"}}
+apps.user.connection.bulkUpdate output failures (required) {"type":"array","items":{"type":"object","additionalProperties":false,"required":["user_id","error"],"properties":{"user_id":{"schema":"user_id"},"error":{"type":"string","enum":["user_not_found","duplicate_user_id","clients_not_notified"]}}}}
+apps.user.connection.requestAuth arg token (required) {"type":"string","subtype":"auth"}
+apps.user.connection.requestAuth arg trigger_id {"type":"string","subtype":"app_trigger_id"}
+apps.user.connection.requestAuth arg user_id {"type":"string","schema":"user_id"}
+apps.user.connection.requestAuth arg primary_provider (required) {"type":"object","coerce":true,"required":["value","name","is_connected"],"properties":{"value":{"type":"string"},"name":{"allOf":[{"schema":"text_max_75"},{"schema":"plain_text"}]},"description":{"allOf":[{"schema":"text_max_150"},{"schema":"plain_text"}]},"icon_url":{"type":"string","format":"uri","pattern":"^https:\\/\\/"},"auth_url":{"type":"string","format":"uri","pattern":"^https?:\\/\\/"},"disconnect_url":{"type":"string","format":"uri","pattern":"^https?:\\/\\/"},"is_connected":{"type":"boolean"},"connected_identity":{"allOf":[{"schema":"text_max_75"},{"schema":"plain_text"}]},"connected_context":{"allOf":[{"schema":"text_max_75"},{"schema":"plain_text"}]},"accessory":{"schema":"overflow"}}}
+apps.user.connection.requestAuth output null
 apps.user.connection.update arg token (required) {"type":"string","subtype":"auth"}
 apps.user.connection.update arg user_id (required) {"type":"string","schema":"user_id"}
 apps.user.connection.update arg status (required) {"type":"string","enum":["connected","disconnected"]}

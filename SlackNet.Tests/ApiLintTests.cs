@@ -246,6 +246,7 @@ public class ApiLintTests
             { typeof(ConversationSearchSort?), _ => null },
             { typeof(ConversationPermission), _ => null },
             { typeof(UserConnectionStatus), _ => UserConnectionStatus.Connected },
+            { typeof(AuthProvider), _ => null },
             { typeof(ProfileFieldVisibility), _ => ProfileFieldVisibility.All },
             { typeof(Presence), _ => Presence.Active },
             { typeof(RequestPresence), _ => RequestPresence.Auto },

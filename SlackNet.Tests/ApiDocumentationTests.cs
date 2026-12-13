@@ -56,6 +56,7 @@ public partial class ApiDocumentationTests
             "Skill.Permalink", // Not returned by admin.slackbot.skills.list
             "SubteamResponse.Subteam", // Slack's admin.usergroups.create and admin.usergroups.update schemas don't mark subteam as required
             "Team.Id", // Slack's admin.teams.settings.info schema doesn't mark id as required, but every team has one
+            "UserConnectionUpdateFailure.Error", // Null when Slack returns an error SlackNet doesn't know
         ];
 
     /// <summary>

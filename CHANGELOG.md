@@ -12,6 +12,7 @@
 - `AppsApi.ManagedInstall`, which installs a managed app on behalf of a manager app and returns its tokens in `ManagedInstallResponse` and `ManagedAppTokens`, and `AppsManagedTeamAccessApi`, which revokes a managed app's access to workspaces in an org.
 - `AppsCollaboratorsApi`, which adds, lists and removes the collaborators of a managed app, with `AppCollaborator`.
 - `AppsManifestApi.Create` can generate an app-level token for the new app, returned in `AppCreationResponse.AppToken`, so it can connect over Socket Mode.
+- `AppsUserConnectionApi.BulkUpdate`, which updates the connection status between your app and many users in one call, returning `UserConnectionBulkUpdateResponse` with `UserConnectionUpdateFailure`s, and `RequestAuth`, which opens or updates Slack's standardized authentication modal for an `AuthProvider`.
 - `AssistantSearchContextResponse.PageLimitReached`, which says when more results exist past the last page that can be fetched.
 - `BookmarksApi.List` can include folders, as `BookmarkType.LocalFolder` bookmarks, with `Bookmark.ParentId` for the bookmarks in them.
 - `ListItemsApi.List` takes a view ID, to list only the items a list view shows, in its order.
