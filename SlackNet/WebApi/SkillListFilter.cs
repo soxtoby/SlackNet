@@ -8,7 +8,7 @@ namespace SlackNet.WebApi;
 public enum SkillListFilter
 {
     /// <summary>
-    /// Skills enabled for the caller, including auto-enabled skills and skills from skill sets.
+    /// Skills enabled for the caller, including auto-enabled skills and skills from <see cref="SkillSet">skill sets</see>.
     /// </summary>
     Library,
 

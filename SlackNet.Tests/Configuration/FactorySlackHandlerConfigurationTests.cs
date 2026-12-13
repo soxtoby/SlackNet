@@ -1074,6 +1074,9 @@ public abstract class FactorySlackHandlerConfigurationTests<TConfig> : SlackServ
         public ISlackbotFeedbackApi SlackbotFeedback { get; }
         public ISlackbotSkillsApi SlackbotSkills { get; }
         public ISlackbotSkillsLibraryApi SlackbotSkillsLibrary { get; }
+        public ISlackbotSkillSetsApi SlackbotSkillSets { get; }
+        public ISlackbotSkillSetsItemsApi SlackbotSkillSetsItems { get; }
+        public ISlackbotSkillSetsLibraryApi SlackbotSkillSetsLibrary { get; }
         public ISlackbotTracesApi SlackbotTraces { get; }
         public ITeamApi Team { get; }
         public ITeamBillingApi TeamBilling { get; }

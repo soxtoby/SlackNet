@@ -108,6 +108,9 @@ public interface ISlackApiClient
     ISlackbotFeedbackApi SlackbotFeedback { get; }
     ISlackbotSkillsApi SlackbotSkills { get; }
     ISlackbotSkillsLibraryApi SlackbotSkillsLibrary { get; }
+    ISlackbotSkillSetsApi SlackbotSkillSets { get; }
+    ISlackbotSkillSetsItemsApi SlackbotSkillSetsItems { get; }
+    ISlackbotSkillSetsLibraryApi SlackbotSkillSetsLibrary { get; }
     ISlackbotTracesApi SlackbotTraces { get; }
     ITeamApi Team { get; }
     ITeamBillingApi TeamBilling { get; }
@@ -378,6 +381,9 @@ public class SlackApiClient : ISlackApiClient
     public ISlackbotFeedbackApi SlackbotFeedback => new SlackbotFeedbackApi(this);
     public ISlackbotSkillsApi SlackbotSkills => new SlackbotSkillsApi(this);
     public ISlackbotSkillsLibraryApi SlackbotSkillsLibrary => new SlackbotSkillsLibraryApi(this);
+    public ISlackbotSkillSetsApi SlackbotSkillSets => new SlackbotSkillSetsApi(this);
+    public ISlackbotSkillSetsItemsApi SlackbotSkillSetsItems => new SlackbotSkillSetsItemsApi(this);
+    public ISlackbotSkillSetsLibraryApi SlackbotSkillSetsLibrary => new SlackbotSkillSetsLibraryApi(this);
     public ISlackbotTracesApi SlackbotTraces => new SlackbotTracesApi(this);
     public ITeamApi Team => new TeamApi(this);
     public ITeamBillingApi TeamBilling => new TeamBillingApi(this);

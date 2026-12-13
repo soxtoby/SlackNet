@@ -304,6 +304,7 @@ public class ApiLintTests
             { typeof(AgentSessionStatus?), _ => null },
             { typeof(TaskDisplayMode?), _ => null },
             { typeof(SkillListFilter?), _ => null },
+            { typeof(SkillSetListFilter?), _ => null },
             { typeof(SkillAutoEnabledStatus?), _ => null },
             { typeof(SkillSort?), _ => null },
             { typeof(SkillAutoEnabledPermissionType), _ => SkillAutoEnabledPermissionType.Everyone },
@@ -482,6 +483,9 @@ public class ApiLintTests
         public ISlackbotFeedbackApi SlackbotFeedback { get; }
         public ISlackbotSkillsApi SlackbotSkills { get; }
         public ISlackbotSkillsLibraryApi SlackbotSkillsLibrary { get; }
+        public ISlackbotSkillSetsApi SlackbotSkillSets { get; }
+        public ISlackbotSkillSetsItemsApi SlackbotSkillSetsItems { get; }
+        public ISlackbotSkillSetsLibraryApi SlackbotSkillSetsLibrary { get; }
         public ISlackbotTracesApi SlackbotTraces { get; }
         public ITeamApi Team { get; }
         public ITeamBillingApi TeamBilling { get; }

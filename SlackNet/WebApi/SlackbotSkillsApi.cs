@@ -49,7 +49,7 @@ public interface ISlackbotSkillsApi
 
     /// <summary>
     /// Deletes a canvas skill and its underlying canvas.
-    /// The skill is also removed from every library, skill set, and the organization catalog.
+    /// The skill is also removed from every library, <see cref="SkillSet">skill set</see>, and the organization catalog.
     /// </summary>
     /// <remarks>
     /// To turn a skill off for yourself without deleting it, use <see cref="ISlackbotSkillsLibraryApi.Remove"/> instead.

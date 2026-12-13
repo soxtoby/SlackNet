@@ -10,7 +10,7 @@ public interface ISlackbotSkillsLibraryApi
     /// Turns a skill on for the caller, matching the personal library toggle in Slackbot.
     /// </summary>
     /// <remarks>
-    /// If the skill already reaches the caller through an organization deployment or a skill set,
+    /// If the skill already reaches the caller through an organization deployment or a <see cref="SkillSet">skill set</see>,
     /// this method re-enables it without adding a separate library entry. Adding a skill that is already on succeeds.
     /// This method changes only the caller's library. The skill itself, its sharing, publication, and other people's libraries are unaffected.
     /// To check the result, call <see cref="ISlackbotSkillsApi.List"/> with <see cref="SkillListFilter.Library"/>.
@@ -29,7 +29,7 @@ public interface ISlackbotSkillsLibraryApi
     /// </summary>
     /// <remarks>
     /// For a skill the caller added directly, this method removes the library entry.
-    /// For a skill supplied by an org deployment or a subscribed skill set, this method turns the skill off for the caller while leaving the deployment or set intact.
+    /// For a skill supplied by an org deployment or a subscribed <see cref="SkillSet">skill set</see>, this method turns the skill off for the caller while leaving the deployment or set intact.
     /// Removing a skill that is already off succeeds.
     /// This method doesn't delete or unpublish the skill, change its access, or affect anyone else.
     /// To delete a skill, use <see cref="ISlackbotSkillsApi.Delete"/>.
