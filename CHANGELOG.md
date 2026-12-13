@@ -17,14 +17,17 @@
 - `BookmarksApi.List` can include folders, as `BookmarkType.LocalFolder` bookmarks, with `Bookmark.ParentId` for the bookmarks in them.
 - `Button.AgentPrompt` and `AgentPromptDisplay`, which send a prompt to Slackbot when the button is clicked.
 - `Button.VisibleToUserIds` and `CheckboxGroup.VisibleToUserIds`, which show the element only to the users you list.
+- `HeaderBlock.Level`, which sets the heading level from H1 to H4.
 - `ListItemsApi.List` takes a view ID, to list only the items a list view shows, in its order.
 - `ManagedAppDeleted` event, which Slack sends to a manager app when one of its managed apps is deleted.
 - `ManagedAppPermissionType.SpecificUsers`, with user and user group IDs for `AppsManagedPermissionsApi.Set`, to let only the members and user groups you list interact with a managed app.
+- `RichTextInput.MinLines` and `MaxLines`, which set how many lines the input shows before scrolling.
 - `SlackbotFeedbackApi`, which lists the feedback people in an organization gave Slackbot, as `SlackbotFeedback`, with the rated conversation's `SlackbotFeedbackMessage`s when the person shared it.
 - `SlackbotSkillSetsApi`, `SlackbotSkillSetsItemsApi` and `SlackbotSkillSetsLibraryApi`, which create, update, delete, list and get Slackbot skill sets, as `SkillSet`s with their skills as `SkillSetItem`s, add skills to and remove them from a set, and add sets to or remove them from the caller's library.
 - `SlackbotSkillsApi.Create`, `Update` and `List`, and `AdminSlackbotSkillsApi.List`, take a custom category ID, to put skills in, or filter them by, one of your organization's custom categories.
 - `SlackbotSkillsApi.List` and `SlackbotSkillsLibraryApi.Add` and `Remove` take an agent app's ID, to list or turn skills on or off for that agent, with `SkillListResponse.AppId`.
 - `SlackbotTracesApi`, which lists Slackbot's traces in an organization as OTLP JSON in `SlackbotTraceListResponse.TracesData`, ready to post to an OpenTelemetry collector.
+- `TimePicker.Timezone`, which shows users the time zone the time is in, and is passed back in `TimePickerValue.Timezone` when a modal is submitted.
 - `TodosApi`, which creates, lists and updates the calling user's to-dos, as `Todo`s with a `TodoStatus` and `TodoSourceType`, filtered by `TodoListStatus` and sorted by `TodoSort`.
 - `UserConnectionStatusRequested` event, which Slack sends when it has no record of whether a user is connected to your app, so you can report their status with `AppsUserConnectionApi.Update` or `BulkUpdate`.
 

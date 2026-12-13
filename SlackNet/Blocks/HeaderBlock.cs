@@ -16,4 +16,9 @@ public class HeaderBlock : Block
     /// The text for the block.
     /// </summary>
     public PlainText Text { get; set; }
+
+    /// <summary>
+    /// The level of the heading. Values 1-4 correspond to H1-H4 heading levels, respectively.
+    /// </summary>
+    public int? Level { get; set; }
 }

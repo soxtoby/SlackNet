@@ -25,6 +25,13 @@ public class TimePicker : ActionElement, IInputBlockElement
     /// Indicates whether the element will be set to auto focus within the <see cref="ViewInfo"/> object. Only one element can be set to true.
     /// </summary>
     public bool FocusOnLoad { get; set; }
+
+    /// <summary>
+    /// A time zone in the IANA format, e.g. "America/Chicago".
+    /// The time zone is displayed to end users as hint text underneath the time picker.
+    /// It is also passed to the app upon certain interactions, such as view submissions.
+    /// </summary>
+    public string Timezone { get; set; }
 }
 
 [SlackType("timepicker")]
@@ -37,4 +44,9 @@ public class TimePickerAction : BlockAction
 public class TimePickerValue : ElementValue
 {
     public TimeSpan? SelectedTime { get; set; }
+
+    /// <summary>
+    /// The time picker's <see cref="TimePicker.Timezone"/>, if it has one.
+    /// </summary>
+    public string Timezone { get; set; }
 }
