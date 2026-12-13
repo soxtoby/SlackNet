@@ -5,6 +5,13 @@
 ### Added
 - `AgentsConversationsApi.SetListView`, `SetPullRequestView` and `SetHtmlFileView`, which attach a Slack List, a GitHub pull request or an uploaded HTML file to a code channel as a view, with `AgentViewType.List` and `AgentViewType.PullRequest`, and `AgentViewResponse.PrUrl` and `ListId`.
 - `AgentsConversationsApi.SetDiffView` takes a view key and name, to create keyed diffs with their own tabs.
+- `AgentView.Type`, `Name`, `PrUrl` and `OwnerBotUserId`.
+
+### Changed
+- `AgentsConversationsApi.ListViews` returns views of every type, now that Slack only lists HTML views in the `views` it used to read. `AgentView.FileId` is null for pull request views.
+
+### Deprecated
+- `AgentView.Label`. Use `Name` instead.
 
 ### Fixed
 - A rate limit response without a `Retry-After` header throws a `SlackRateLimitException` with no `RetryAfter`, instead of a `NullReferenceException`. `SlackApiClient` retries it after its default delay.

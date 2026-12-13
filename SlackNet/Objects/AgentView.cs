@@ -11,23 +11,54 @@ public class AgentView
 {
     /// <summary>
     /// The encoded channel tab ID of the view.
+    /// For the Code tab diff (a diff with no view key) this is always <c>code</c>; a keyed diff has its own tab ID.
+    /// For a pull request view it is the tab's ID, or <c>pr-</c> followed by 16 hexadecimal characters.
     /// </summary>
     public required string ViewId { get; set; }
 
     /// <summary>
-    /// The agent-assigned stable key of the view. Absent for diff views.
+    /// The type of the view.
+    /// </summary>
+    public AgentViewType Type { get; set; }
+
+    /// <summary>
+    /// The agent-assigned stable key of the view. Absent for the Code tab diff, canvas views, and list views.
     /// </summary>
     public string? ViewKey { get; set; }
 
     /// <summary>
-    /// The encoded ID of the backing file.
+    /// The display label of the view tab, when one is stored.
     /// </summary>
-    public required string FileId { get; set; }
+    public string? Name { get; set; }
 
     /// <summary>
     /// The display label of the view tab.
     /// </summary>
-    public required string Label { get; set; }
+    [Obsolete("Use Name instead.")]
+    [JsonIgnore]
+    public string? Label
+    {
+        get => Name;
+        set => Name = value;
+    }
+
+    /// <summary>
+    /// The encoded ID of the backing file, of the canvas itself for a canvas view, or of the list itself for a list view.
+    /// Absent for pull request views.
+    /// </summary>
+    public string? FileId { get; set; }
+
+    /// <summary>
+    /// For pull request views, the stored pull request URL in canonical form.
+    /// </summary>
+    public string? PrUrl { get; set; }
+
+    /// <summary>
+    /// The user ID of the agent bot that created the view, and the only one that can update it.
+    /// It is also the only one that can remove it, except for canvas and list views, which any of the channel's agent bots can remove.
+    /// Absent when any of the channel's agent bots can update the view, such as the Code tab diff.
+    /// </summary>
+    public string? OwnerBotUserId { get; set; }
 
     /// <summary>
     /// The current content version of the view.
@@ -35,7 +66,7 @@ public class AgentView
     public int ContentVersion { get; set; }
 
     /// <summary>
-    /// Unix timestamp of when the view was first created.
+    /// Unix timestamp of when the view was first created, or <c>0</c> when unknown.
     /// </summary>
     public int DateAdded { get; set; }
 

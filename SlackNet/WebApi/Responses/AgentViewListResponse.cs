@@ -4,5 +4,5 @@ namespace SlackNet.WebApi;
 
 record AgentViewListResponse
 {
-    public IList<AgentView> Views { get; init; } = [];
+    public IList<AgentView> SessionViews { get; init; } = [];
 }

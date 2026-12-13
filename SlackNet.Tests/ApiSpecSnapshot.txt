@@ -724,6 +724,7 @@ agents.conversations.getCanvas output comments (required) {"type":"array","items
 agents.conversations.getCanvas output has_more_comments (required) {"type":"boolean"}
 agents.conversations.listViews arg token (required) {"type":"string","subtype":"auth"}
 agents.conversations.listViews arg channel_id (required) {"type":"string","subtype":"channel","required_for_public":true}
+agents.conversations.listViews output session_views (required) {"type":"array","items":{"type":"object","additionalProperties":false,"required":["view_id","type","content_version","date_added"],"properties":{"view_id":{"type":"string"},"type":{"type":"string"},"view_key":{"type":"string"},"name":{"type":"string"},"file_id":{"type":"string"},"pr_url":{"type":"string"},"owner_bot_user_id":{"type":"string"},"content_version":{"type":"integer"},"date_added":{"type":"integer"}}}}
 agents.conversations.listViews output views (required) {"type":"array","items":{"type":"object","additionalProperties":false,"required":["view_id","view_key","file_id","label","content_version","date_added"],"properties":{"view_id":{"type":"string"},"view_key":{"type":"string"},"file_id":{"type":"string"},"label":{"type":"string"},"content_version":{"type":"integer"},"date_added":{"type":"integer"}}}}
 agents.conversations.removeView arg token (required) {"type":"string","subtype":"auth"}
 agents.conversations.removeView arg channel_id (required) {"type":"string","subtype":"channel","required_for_public":true}

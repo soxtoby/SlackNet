@@ -403,7 +403,7 @@ public class AgentsConversationsApi(ISlackApiClient client) : IAgentsConversatio
 
     public async Task<IList<AgentView>> ListViews(string channelId, CancellationToken cancellationToken = default) =>
         (await client.Post<AgentViewListResponse>("agents.conversations.listViews", new Args { { "channel_id", channelId } }, cancellationToken).ConfigureAwait(false))
-        .Views;
+        .SessionViews;
 
     public async Task<string> RemoveView(string channelId, string? viewKey = null, string? viewId = null, CancellationToken cancellationToken = default) =>
         (await client.Post<AgentViewRemovalResponse>("agents.conversations.removeView", new Args
