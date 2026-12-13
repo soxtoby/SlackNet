@@ -936,6 +936,7 @@ bookmarks.edit arg emoji {"type":"string"}
 bookmarks.edit output bookmark (required) {"type":"object","schema":"bookmark"}
 bookmarks.list arg token (required) {"type":"string","subtype":"auth"}
 bookmarks.list arg channel_id {"type":"string","subtype":"channel","required_for_public":true}
+bookmarks.list arg include_folders {"type":"boolean","default":false}
 bookmarks.list output bookmarks (required) {"type":"array","items":{"schema":"bookmark"}}
 bookmarks.remove arg token (required) {"type":"string","subtype":"auth"}
 bookmarks.remove arg channel_id {"type":"string","subtype":"channel","required_for_public":true}

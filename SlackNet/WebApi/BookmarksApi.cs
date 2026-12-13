@@ -52,8 +52,9 @@ public interface IBookmarksApi
     /// </summary>
     /// <remarks>See the <a href="https://docs.slack.dev/reference/methods/bookmarks.list/">Slack documentation</a> for more information.</remarks>
     /// <param name="channelId">Channel to list bookmarks in.</param>
+    /// <param name="includeFolders">Set to <c>true</c> to include folders in the results.</param>
     /// <param name="cancellationToken"></param>
-    Task<BookmarkListResponse> List(string channelId, CancellationToken cancellationToken = default);
+    Task<BookmarkListResponse> List(string channelId, bool includeFolders = false, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Remove bookmark from the channel.
@@ -107,8 +108,12 @@ public class BookmarksApi(ISlackApiClient client) : IBookmarksApi
             }, cancellationToken).ConfigureAwait(false))
         .Bookmark;
 
-    public Task<BookmarkListResponse> List(string channelId, CancellationToken cancellationToken = default) =>
-        client.Post<BookmarkListResponse>("bookmarks.list", new Args { { "channel_id", channelId } }, cancellationToken);
+    public Task<BookmarkListResponse> List(string channelId, bool includeFolders = false, CancellationToken cancellationToken = default) =>
+        client.Post<BookmarkListResponse>("bookmarks.list", new Args
+            {
+                { "channel_id", channelId },
+                { "include_folders", includeFolders }
+            }, cancellationToken);
 
     public Task Remove(string bookmarkId, string channelId, CancellationToken cancellationToken = default) =>
         client.Post("bookmarks.remove", new Args

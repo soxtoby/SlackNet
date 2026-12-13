@@ -6,6 +6,12 @@ namespace SlackNet;
 public class Bookmark
 {
     public string Id { get; set; } = null!;
+
+    /// <summary>
+    /// The ID of the folder the bookmark is in, if any.
+    /// </summary>
+    public string? ParentId { get; set; }
+
     public string? ChannelId { get; set; }
     public string? Title { get; set; }
     public string? Link { get; set; }
