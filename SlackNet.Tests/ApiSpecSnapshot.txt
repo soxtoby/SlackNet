@@ -840,6 +840,21 @@ agents.sessions.setStatus output agent_status (required) {"schema":"agent_sessio
 agents.sessions.setStatus output title {"type":"string"}
 api.test arg error {"type":"string"}
 api.test output args {"type":"object"}
+apps.collaborators.add arg token (required) {"type":"string","subtype":"auth"}
+apps.collaborators.add arg app_id (required) {"type":"string"}
+apps.collaborators.add arg user_id (required) {"type":"string"}
+apps.collaborators.add output null
+apps.collaborators.list arg token (required) {"type":"string","subtype":"auth"}
+apps.collaborators.list arg app_id (required) {"type":"string"}
+apps.collaborators.list arg limit {"type":"integer","default":100}
+apps.collaborators.list arg cursor {"type":"string"}
+apps.collaborators.list output ok {"type":"boolean"}
+apps.collaborators.list output collaborators {"type":"array","items":{"type":"object","properties":{"user_id":{"type":"string"}}}}
+apps.collaborators.list output response_metadata {"type":"object","required":["next_cursor"],"properties":{"next_cursor":{"type":"string"}}}
+apps.collaborators.remove arg token (required) {"type":"string","subtype":"auth"}
+apps.collaborators.remove arg app_id (required) {"type":"string"}
+apps.collaborators.remove arg user_id (required) {"type":"string","subtype":"user","schema":"user_id"}
+apps.collaborators.remove output warnings {"type":"array","items":{"type":"string"}}
 apps.connections.open arg token (required) {"type":"string","subtype":"auth"}
 apps.connections.open output url (required) {"type":"string","subtype":"auth"}
 apps.event.authorizations.list arg token (required) {"type":"string","subtype":"auth"}

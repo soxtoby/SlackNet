@@ -42,6 +42,7 @@ public partial class ApiDocumentationTests
     private static readonly HashSet<string> RequirednessExceptions =
         [
             "AdminUserResponse.User", // Slack's schema doesn't mark any of admin.users.getExpiration's output as required
+            "AppCollaborator.UserId", // Slack's apps.collaborators.list schema doesn't mark user_id as required, but every collaborator has one
             "AppMcpServer.AuthType", // Null when Slack returns an auth type SlackNet doesn't know
             "AuthPolicyEntity.EntityType", // Null when Slack returns an entity type SlackNet doesn't know
             "AuthTeam.Id", // Slack's auth.teams.list schema doesn't mark id as required, but every team has one

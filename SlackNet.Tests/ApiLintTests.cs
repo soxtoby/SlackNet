@@ -434,6 +434,7 @@ public class ApiLintTests
         public IAgentsSessionsApi AgentsSessions { get; }
         public IApiApi Api { get; }
         public IAppsApi Apps { get; }
+        public IAppsCollaboratorsApi AppsCollaborators { get; }
         public IAppsConnectionsApi AppsConnections { get; }
         public IAppsEventAuthorizationsApi AppsEventAuthorizations { get; }
         public IAppsIconApi AppsIcon { get; }

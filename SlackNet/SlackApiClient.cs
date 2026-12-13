@@ -61,6 +61,7 @@ public interface ISlackApiClient
     IAgentsSessionsApi AgentsSessions { get; }
     IApiApi Api { get; }
     IAppsApi Apps { get; }
+    IAppsCollaboratorsApi AppsCollaborators { get; }
     IAppsConnectionsApi AppsConnections { get; }
     IAppsEventAuthorizationsApi AppsEventAuthorizations { get; }
     IAppsIconApi AppsIcon { get; }
@@ -327,6 +328,7 @@ public class SlackApiClient : ISlackApiClient
     public IAgentsSessionsApi AgentsSessions => new AgentsSessionsApi(this);
     public IApiApi Api => new ApiApi(this);
     public IAppsApi Apps => new AppsApi(this);
+    public IAppsCollaboratorsApi AppsCollaborators => new AppsCollaboratorsApi(this);
     public IAppsConnectionsApi AppsConnections => new AppsConnectionsApi(this);
     public IAppsEventAuthorizationsApi AppsEventAuthorizations => new AppsEventAuthorizationsApi(this);
     public IAppsIconApi AppsIcon => new AppsIconApi(this);
