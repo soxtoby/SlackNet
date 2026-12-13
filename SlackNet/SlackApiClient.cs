@@ -105,6 +105,7 @@ public interface ISlackApiClient
     IRtmApi Rtm { get; }
     IScheduledMessagesApi ScheduledMessages { get; }
     ISearchApi Search { get; }
+    ISlackbotFeedbackApi SlackbotFeedback { get; }
     ISlackbotSkillsApi SlackbotSkills { get; }
     ISlackbotSkillsLibraryApi SlackbotSkillsLibrary { get; }
     ITeamApi Team { get; }
@@ -373,6 +374,7 @@ public class SlackApiClient : ISlackApiClient
     public IRtmApi Rtm => new RtmApi(this);
     public IScheduledMessagesApi ScheduledMessages => new ScheduledMessagesApi(this);
     public ISearchApi Search => new SearchApi(this);
+    public ISlackbotFeedbackApi SlackbotFeedback => new SlackbotFeedbackApi(this);
     public ISlackbotSkillsApi SlackbotSkills => new SlackbotSkillsApi(this);
     public ISlackbotSkillsLibraryApi SlackbotSkillsLibrary => new SlackbotSkillsLibraryApi(this);
     public ITeamApi Team => new TeamApi(this);

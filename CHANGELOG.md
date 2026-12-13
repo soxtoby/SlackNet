@@ -16,6 +16,7 @@
 - `AssistantSearchContextResponse.PageLimitReached`, which says when more results exist past the last page that can be fetched.
 - `BookmarksApi.List` can include folders, as `BookmarkType.LocalFolder` bookmarks, with `Bookmark.ParentId` for the bookmarks in them.
 - `ListItemsApi.List` takes a view ID, to list only the items a list view shows, in its order.
+- `SlackbotFeedbackApi`, which lists the feedback people in an organization gave Slackbot, as `SlackbotFeedback`, with the rated conversation's `SlackbotFeedbackMessage`s when the person shared it.
 - `SlackbotSkillsApi.Create`, `Update` and `List`, and `AdminSlackbotSkillsApi.List`, take a custom category ID, to put skills in, or filter them by, one of your organization's custom categories.
 - `SlackbotSkillsApi.List` and `SlackbotSkillsLibraryApi.Add` and `Remove` take an agent app's ID, to list or turn skills on or off for that agent, with `SkillListResponse.AppId`.
 - `ManagedAppPermissionType.SpecificUsers`, with user and user group IDs for `AppsManagedPermissionsApi.Set`, to let only the members and user groups you list interact with a managed app.

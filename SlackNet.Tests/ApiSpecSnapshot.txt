@@ -1931,6 +1931,13 @@ search.messages output teams {"optional":true,"type":"object"}
 search.messages output query {"optional":false,"type":"string"}
 search.messages output bots {"optional":true,"type":"object"}
 search.messages output ignored_exclude_bots_pref {"optional":true,"type":"boolean"}
+slackbot.feedback.list arg token (required) {"type":"string","subtype":"auth"}
+slackbot.feedback.list arg since (required) {"type":"integer"}
+slackbot.feedback.list arg until (required) {"type":"integer"}
+slackbot.feedback.list arg limit {"type":"integer","default":100}
+slackbot.feedback.list arg cursor {"type":"string"}
+slackbot.feedback.list output feedback (required) {"type":"array","items":{"type":"object","required":["rating","date_created","team_id","user_id","user_comments","unique_id","conversation_id","messages_status","messages","feedback_selections"],"properties":{"rating":{"type":"string","enum":["positive","negative","no_rating"]},"date_created":{"type":"integer"},"team_id":{"schema":"workspace_id"},"user_id":{"schema":"user_id"},"user_comments":{"type":["string","null"]},"unique_id":{"type":["string","null"]},"conversation_id":{"type":["string","null"]},"messages_status":{"type":"string","enum":["shared","not_shared","unavailable"]},"messages":{"anyOf":[{"type":"null"},{"type":"array","items":{"type":"object","required":["role","text"],"properties":{"role":{"type":"string","enum":["user","assistant"]},"text":{"type":"string"}}}}]},"feedback_selections":{"type":"array","items":{"type":"string","enum":["found_information","drafted_content","scheduled_meetings","brainstormed_ideas","managed_tasks","inaccurate_information","wrong_dates_or_times","wrong_person_credited","missed_known_information","irrelevant_sources_or_actions","broken_links","action_failed","slow","tone_or_formatting","inappropriate_content","other"]}}}}}
+slackbot.feedback.list output response_metadata {"schema":"response_metadata_new"}
 slackbot.skills.create arg token (required) {"type":"string","subtype":"auth"}
 slackbot.skills.create arg display_name (required) {"type":"string"}
 slackbot.skills.create arg instructions {"type":"string"}

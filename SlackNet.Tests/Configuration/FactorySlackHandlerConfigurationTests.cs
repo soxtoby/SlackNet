@@ -1071,6 +1071,7 @@ public abstract class FactorySlackHandlerConfigurationTests<TConfig> : SlackServ
         public IRtmApi Rtm { get; }
         public IScheduledMessagesApi ScheduledMessages { get; }
         public ISearchApi Search { get; }
+        public ISlackbotFeedbackApi SlackbotFeedback { get; }
         public ISlackbotSkillsApi SlackbotSkills { get; }
         public ISlackbotSkillsLibraryApi SlackbotSkillsLibrary { get; }
         public ITeamApi Team { get; }
