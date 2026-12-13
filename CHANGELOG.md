@@ -15,6 +15,8 @@
 - `AppsUserConnectionApi.BulkUpdate`, which updates the connection status between your app and many users in one call, returning `UserConnectionBulkUpdateResponse` with `UserConnectionUpdateFailure`s, and `RequestAuth`, which opens or updates Slack's standardized authentication modal for an `AuthProvider`.
 - `AssistantSearchContextResponse.PageLimitReached`, which says when more results exist past the last page that can be fetched.
 - `BookmarksApi.List` can include folders, as `BookmarkType.LocalFolder` bookmarks, with `Bookmark.ParentId` for the bookmarks in them.
+- `Button.AgentPrompt` and `AgentPromptDisplay`, which send a prompt to Slackbot when the button is clicked.
+- `Button.VisibleToUserIds` and `CheckboxGroup.VisibleToUserIds`, which show the element only to the users you list.
 - `ListItemsApi.List` takes a view ID, to list only the items a list view shows, in its order.
 - `ManagedAppDeleted` event, which Slack sends to a manager app when one of its managed apps is deleted.
 - `ManagedAppPermissionType.SpecificUsers`, with user and user group IDs for `AppsManagedPermissionsApi.Set`, to let only the members and user groups you list interact with a managed app.

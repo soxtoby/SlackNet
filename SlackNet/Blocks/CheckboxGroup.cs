@@ -27,6 +27,12 @@ public class CheckboxGroup : ActionElement, IInputBlockElement
     /// Indicates whether the element will be set to auto focus within the <see cref="ViewInfo"/> object. Only one element can be set to true.
     /// </summary>
     public bool FocusOnLoad { get; set; }
+
+    /// <summary>
+    /// The IDs of the users the checkboxes element appears for. If empty, the checkboxes element is visible to all users.
+    /// </summary>
+    [IgnoreIfEmpty]
+    public IList<string> VisibleToUserIds { get; set; } = [];
 }
 
 [SlackType("checkboxes")]
