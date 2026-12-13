@@ -817,6 +817,7 @@ apps.managed.permissions.set output {"schema":"app_acl"}
 apps.manifest.create arg token (required) {"type":"string","subtype":"auth"}
 apps.manifest.create arg manifest (required) {"type":"string"}
 apps.manifest.create arg team_id {"schema":"workspace_id","type":"string"}
+apps.manifest.create arg generate_app_token {"type":"boolean","default":false}
 apps.manifest.create output app_id (required) {"schema":"app_id"}
 apps.manifest.create output credentials (required) {"type":"object","properties":{"client_id":{"type":"string"},"client_secret":{"type":"string"},"verification_token":{"type":"string"},"signing_secret":{"type":"string"}}}
 apps.manifest.create output oauth_authorize_url {"type":"string"}

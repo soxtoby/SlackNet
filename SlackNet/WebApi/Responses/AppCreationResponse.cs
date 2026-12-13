@@ -16,5 +16,9 @@ public class AppCreationResponse
     /// </summary>
     public string? TeamDomain { get; set; }
 
+    /// <summary>
+    /// An app-level token (<c>xapp-</c>) with the <c>connections:write</c> and <c>authorizations:read</c> scopes.
+    /// Returned only when <see cref="IAppsManifestApi.Create"/> is called with <c>generateAppToken</c> set to <c>true</c>.
+    /// </summary>
     public string? AppToken { get; set; }
 }

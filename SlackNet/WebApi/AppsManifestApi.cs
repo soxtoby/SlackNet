@@ -25,8 +25,12 @@ public interface IAppsManifestApi
     /// </remarks>
     /// <param name="manifest">The app manifest.</param>
     /// <param name="teamId">When called with an org token, which specific team to create the app on.</param>
+    /// <param name="generateAppToken">
+    /// Set to <c>true</c> to also return an app-level token for the new app in <see cref="AppCreationResponse.AppToken"/>, so you can receive its events and interactions over Socket Mode.
+    /// The manifest must set <see cref="AppManifests.Settings.SocketModeEnabled"/> to <c>true</c>, or the call returns <c>socket_mode_not_enabled</c>.
+    /// </param>
     /// <param name="cancellationToken"></param>
-    Task<AppCreationResponse> Create(AppManifest manifest, string? teamId = null, CancellationToken cancellationToken = default);
+    Task<AppCreationResponse> Create(AppManifest manifest, string? teamId = null, bool generateAppToken = false, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Permanently deletes an app created through app manifests.
@@ -85,11 +89,12 @@ public interface IAppsManifestApi
 
 public class AppsManifestApi(ISlackApiClient client, SlackJsonSettings jsonSettings) : IAppsManifestApi
 {
-    public Task<AppCreationResponse> Create(AppManifest manifest, string? teamId = null, CancellationToken cancellationToken = default) =>
+    public Task<AppCreationResponse> Create(AppManifest manifest, string? teamId = null, bool generateAppToken = false, CancellationToken cancellationToken = default) =>
         client.Post<AppCreationResponse>("apps.manifest.create", new Args
             {
                 { "manifest", Serialize(manifest) },
-                { "team_id", teamId }
+                { "team_id", teamId },
+                { "generate_app_token", generateAppToken }
             }, cancellationToken);
 
     public Task Delete(string appId, CancellationToken cancellationToken = default) =>

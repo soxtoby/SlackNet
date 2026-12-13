@@ -6,6 +6,7 @@
 - `AgentsConversationsApi.SetListView`, `SetPullRequestView` and `SetHtmlFileView`, which attach a Slack List, a GitHub pull request or an uploaded HTML file to a code channel as a view, with `AgentViewType.List` and `AgentViewType.PullRequest`, and `AgentViewResponse.PrUrl` and `ListId`.
 - `AgentsConversationsApi.SetDiffView` takes a view key and name, to create keyed diffs with their own tabs.
 - `AgentView.Type`, `Name`, `PrUrl` and `OwnerBotUserId`.
+- `AppsManifestApi.Create` can generate an app-level token for the new app, returned in `AppCreationResponse.AppToken`, so it can connect over Socket Mode.
 - `ManagedAppPermissionType.SpecificUsers`, with user and user group IDs for `AppsManagedPermissionsApi.Set`, to let only the members and user groups you list interact with a managed app.
 
 ### Changed
