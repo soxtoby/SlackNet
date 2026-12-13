@@ -200,8 +200,36 @@ public interface IAgentsConversationsApi
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Creates or updates the diff view in a code channel, which is shown in the channel's code tab.
-    /// A channel has at most one diff view, so each call replaces its content and bumps up its <see cref="AgentViewResponse.ContentVersion"/>.
+    /// Creates or updates an HTML view in a code channel from an HTML file your bot uploaded, rendered as a tab in the channel.
+    /// The first call for a <paramref name="viewKey"/> creates a channel tab;
+    /// subsequent calls for the same key update it in-place and bump up its <see cref="AgentViewResponse.ContentVersion"/>.
+    /// </summary>
+    /// <remarks>
+    /// Your app owns the file: to change the view, upload a new file and call again with the same <paramref name="viewKey"/>.
+    /// A view attached by file renders with the default Content-Security-Policy.
+    /// To link to a view from a message, use the response's <see cref="AgentViewResponse.ViewId"/> as the <c>tab_id</c> of a <see cref="RichTextChannel"/> element in a <see cref="RichTextBlock"/>.
+    /// See the <a href="https://docs.slack.dev/reference/methods/agents.conversations.setView/">Slack documentation</a> for more information.
+    /// </remarks>
+    /// <param name="channelId">ID of the code channel to render the view in.</param>
+    /// <param name="viewKey">
+    /// Agent-assigned stable identity for the view (e.g. the source file path on the agent's machine).
+    /// Calls with the same view key update the same view.
+    /// </param>
+    /// <param name="fileId">ID of an HTML file your bot uploaded, attached as the view.</param>
+    /// <param name="viewName">Display label for the view tab. Defaults to the last path segment of <paramref name="viewKey"/>, stripped of any <c>.html</c> or <c>.htm</c> extension.</param>
+    /// <param name="cancellationToken"></param>
+    Task<AgentViewResponse> SetHtmlFileView(
+        string channelId,
+        string viewKey,
+        string fileId,
+        string? viewName = null,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Creates or updates a diff view in a code channel.
+    /// Without a <paramref name="viewKey"/>, it writes the diff shown in the channel's Code tab.
+    /// With one, it creates or updates a keyed diff with its own tab.
+    /// Each call replaces the diff's content and bumps up its <see cref="AgentViewResponse.ContentVersion"/>.
     /// </summary>
     /// <remarks>
     /// To link to a view from a message, use the response's <see cref="AgentViewResponse.ViewId"/> as the <c>tab_id</c> of a <see cref="RichTextChannel"/> element in a <see cref="RichTextBlock"/>.
@@ -212,14 +240,27 @@ public interface IAgentsConversationsApi
     /// Raw unified diff text, in standard unified diff format (i.e. the output of <c>git diff</c>).
     /// The viewer parses per-file changes from <c>diff --git</c> headers; commit metadata is not extracted or displayed.
     /// </param>
-    /// <param name="baseBranch">Base branch name for display purposes.</param>
-    /// <param name="headBranch">Head branch name for display purposes.</param>
+    /// <param name="baseBranch">
+    /// Base branch name for display purposes. With no <paramref name="viewKey"/>, it is the channel's base branch; with a <paramref name="viewKey"/>, it is stored on that diff only.
+    /// If omitted, a keyed diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's.
+    /// </param>
+    /// <param name="headBranch">
+    /// Head branch name for display purposes. With no <paramref name="viewKey"/>, it is the channel's head branch; with a <paramref name="viewKey"/>, it is stored on that diff only.
+    /// If omitted, a keyed diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's.
+    /// </param>
+    /// <param name="viewKey">
+    /// Agent-assigned stable identity for a keyed diff. Calls with the same view key update the same view.
+    /// Omit it to write the channel's Code tab diff.
+    /// </param>
+    /// <param name="viewName">Display label for a keyed diff's tab. Defaults to <c>Diff</c>. Ignored for the Code tab diff.</param>
     /// <param name="cancellationToken"></param>
     Task<AgentViewResponse> SetDiffView(
         string channelId,
         string content,
         string? baseBranch = null,
         string? headBranch = null,
+        string? viewKey = null,
+        string? viewName = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -248,7 +289,7 @@ public interface IAgentsConversationsApi
 
     /// <summary>
     /// Attaches a canvas to a code channel as a view, rendered as a tab in the channel, or updates an existing canvas view.
-    /// The first call for a <paramref name="viewKey"/> creates a channel tab; subsequent calls for the same key update it in-place
+    /// The first call for a canvas creates a channel tab; subsequent calls for the same canvas update it in-place
     /// and bump up its <see cref="AgentViewResponse.ContentVersion"/>.
     /// </summary>
     /// <remarks>
@@ -256,7 +297,7 @@ public interface IAgentsConversationsApi
     /// See the <a href="https://docs.slack.dev/reference/methods/agents.conversations.setView/">Slack documentation</a> for more information.
     /// </remarks>
     /// <param name="channelId">ID of the code channel to render the view in.</param>
-    /// <param name="viewKey">Agent-assigned stable identity for the view. Calls with the same view key update the same view.</param>
+    /// <param name="viewKey">Ignored by Slack for canvas views, because the canvas identifies the view.</param>
     /// <param name="canvasId">Encoded ID of the canvas to attach as the view.</param>
     /// <param name="accessLevel">
     /// Access level granted to the channel for the canvas tab: <see cref="AccessLevel.Read"/>, <see cref="AccessLevel.Write"/> (Slack's default), or <see cref="AccessLevel.Comment"/>.
@@ -265,7 +306,7 @@ public interface IAgentsConversationsApi
     /// <param name="agentContentHash">
     /// Hash of the canvas-derived markdown the agent last wrote, recorded so the agent can later detect human edits to the canvas. Opaque to Slack.
     /// </param>
-    /// <param name="viewName">Display label for the view tab. Defaults to the last path segment of <paramref name="viewKey"/>.</param>
+    /// <param name="viewName">Display label for the view tab. Without one, the tab shows the canvas's own title.</param>
     /// <param name="cancellationToken"></param>
     Task<AgentViewResponse> SetCanvasView(
         string channelId,
@@ -273,6 +314,52 @@ public interface IAgentsConversationsApi
         string canvasId,
         AccessLevel? accessLevel = null,
         string? agentContentHash = null,
+        string? viewName = null,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Attaches a Slack List to a code channel as a view, rendered as a tab in the channel, or updates an existing list view.
+    /// </summary>
+    /// <remarks>
+    /// The list must be one the calling agent created or one already shared in the channel.
+    /// If the list already has a tab in the channel, that tab is reused and keeps its access level.
+    /// To link to a view from a message, use the response's <see cref="AgentViewResponse.ViewId"/> as the <c>tab_id</c> of a <see cref="RichTextChannel"/> element in a <see cref="RichTextBlock"/>.
+    /// See the <a href="https://docs.slack.dev/reference/methods/agents.conversations.setView/">Slack documentation</a> for more information.
+    /// </remarks>
+    /// <param name="channelId">ID of the code channel to render the view in.</param>
+    /// <param name="listId">Encoded ID of the Slack List to attach as the view.</param>
+    /// <param name="viewName">Display label for the view tab. Without one, the tab shows the list's own title.</param>
+    /// <param name="cancellationToken"></param>
+    Task<AgentViewResponse> SetListView(
+        string channelId,
+        string listId,
+        string? viewName = null,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Creates or updates a pull request view in a code channel, rendered as a tab in the channel.
+    /// The first call for a <paramref name="viewKey"/> creates a channel tab;
+    /// subsequent calls for the same key update it in-place and bump up its <see cref="AgentViewResponse.ContentVersion"/>.
+    /// </summary>
+    /// <remarks>
+    /// To link to a view from a message, use the response's <see cref="AgentViewResponse.ViewId"/> as the <c>tab_id</c> of a <see cref="RichTextChannel"/> element in a <see cref="RichTextBlock"/>.
+    /// See the <a href="https://docs.slack.dev/reference/methods/agents.conversations.setView/">Slack documentation</a> for more information.
+    /// </remarks>
+    /// <param name="channelId">ID of the code channel to render the view in.</param>
+    /// <param name="viewKey">
+    /// Agent-assigned stable identity for the view (e.g. <c>owner/repo#number</c>).
+    /// Calls with the same view key update the same view.
+    /// </param>
+    /// <param name="prUrl">
+    /// URL of the pull request to show, such as <c>https://github.com/borant/billing/pull/42</c>.
+    /// Must be a pull request on <c>github.com</c>. Slack stores it in canonical form.
+    /// </param>
+    /// <param name="viewName">Display label for the view tab. Defaults to the last path segment of <paramref name="viewKey"/>.</param>
+    /// <param name="cancellationToken"></param>
+    Task<AgentViewResponse> SetPullRequestView(
+        string channelId,
+        string viewKey,
+        string prUrl,
         string? viewName = null,
         CancellationToken cancellationToken = default);
 }
@@ -375,11 +462,29 @@ public class AgentsConversationsApi(ISlackApiClient client) : IAgentsConversatio
                 { "csp", cspResourceDomains is null ? null : new ContentSecurityPolicy(cspResourceDomains.ToList()) }
             }, cancellationToken);
 
+    public Task<AgentViewResponse> SetHtmlFileView(
+        string channelId,
+        string viewKey,
+        string fileId,
+        string? viewName = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        SetView(new Args
+            {
+                { "channel_id", channelId },
+                { "type", AgentViewType.Html },
+                { "view_key", viewKey },
+                { "file_id", fileId },
+                { "name", viewName }
+            }, cancellationToken);
+
     public Task<AgentViewResponse> SetDiffView(
         string channelId,
         string content,
         string? baseBranch = null,
         string? headBranch = null,
+        string? viewKey = null,
+        string? viewName = null,
         CancellationToken cancellationToken = default
     ) =>
         SetView(new Args
@@ -388,7 +493,9 @@ public class AgentsConversationsApi(ISlackApiClient client) : IAgentsConversatio
                 { "type", AgentViewType.Diff },
                 { "content", content },
                 { "base_branch", baseBranch },
-                { "head_branch", headBranch }
+                { "head_branch", headBranch },
+                { "view_key", viewKey },
+                { "name", viewName }
             }, cancellationToken);
 
     public Task<AgentViewResponse> SetBlockKitView(
@@ -424,6 +531,36 @@ public class AgentsConversationsApi(ISlackApiClient client) : IAgentsConversatio
                 { "canvas_id", canvasId },
                 { "access_level", accessLevel },
                 { "agent_content_hash", agentContentHash },
+                { "name", viewName }
+            }, cancellationToken);
+
+    public Task<AgentViewResponse> SetListView(
+        string channelId,
+        string listId,
+        string? viewName = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        SetView(new Args
+            {
+                { "channel_id", channelId },
+                { "type", AgentViewType.List },
+                { "list_id", listId },
+                { "name", viewName }
+            }, cancellationToken);
+
+    public Task<AgentViewResponse> SetPullRequestView(
+        string channelId,
+        string viewKey,
+        string prUrl,
+        string? viewName = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        SetView(new Args
+            {
+                { "channel_id", channelId },
+                { "type", AgentViewType.PullRequest },
+                { "view_key", viewKey },
+                { "pr_url", prUrl },
                 { "name", viewName }
             }, cancellationToken);
 

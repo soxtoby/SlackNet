@@ -754,8 +754,11 @@ agents.conversations.setView arg channel_id (required) {"type":"string","subtype
 agents.conversations.setView arg type {"schema":"view_type","default":"html"}
 agents.conversations.setView arg view_key {"type":"string"}
 agents.conversations.setView arg content {"type":"string"}
+agents.conversations.setView arg file_id {"schema":"file_id"}
 agents.conversations.setView arg blocks {"schema":"blocks"}
 agents.conversations.setView arg canvas_id {"schema":"file_id","subtype":"canvas"}
+agents.conversations.setView arg list_id {"schema":"file_id","subtype":"list"}
+agents.conversations.setView arg pr_url {"type":"string"}
 agents.conversations.setView arg access_level {"type":"string","enum":["read","write","comment"]}
 agents.conversations.setView arg agent_content_hash {"type":"string"}
 agents.conversations.setView arg base_branch {"type":"string"}
@@ -766,9 +769,11 @@ agents.conversations.setView arg csp {"type":"object","additionalProperties":fal
 agents.conversations.setView output channel_id (required) {"type":"string"}
 agents.conversations.setView output view_id (required) {"type":"string"}
 agents.conversations.setView output file_id (required) {"type":"string"}
+agents.conversations.setView output pr_url {"type":"string"}
 agents.conversations.setView output content_version (required) {"type":"integer"}
 agents.conversations.setView output type {"$ref":"../../schemas/code-channels/view_type.json#"}
 agents.conversations.setView output canvas_id {"type":"string"}
+agents.conversations.setView output list_id {"type":"string"}
 agents.sessions.rename arg token (required) {"type":"string","subtype":"auth"}
 agents.sessions.rename arg channel_id {"type":"string","subtype":"channel","schema":"channel","required_for_public":true}
 agents.sessions.rename arg title (required) {"type":"string"}

@@ -57,7 +57,7 @@ public enum AgentViewType
     Html,
 
     /// <summary>
-    /// A unified diff, shown in the channel's code tab.
+    /// A unified diff, shown in the channel's code tab, or in a tab of its own when it has a view key.
     /// </summary>
     Diff,
 
@@ -69,5 +69,15 @@ public enum AgentViewType
     /// <summary>
     /// A canvas.
     /// </summary>
-    Canvas
+    Canvas,
+
+    /// <summary>
+    /// A Slack List.
+    /// </summary>
+    List,
+
+    /// <summary>
+    /// A pull request on github.com.
+    /// </summary>
+    PullRequest
 }
