@@ -85,6 +85,11 @@ public interface ISlackbotSkillsApi
     /// Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller.
     /// Cannot be combined with <paramref name="category"/>.
     /// </param>
+    /// <param name="appId">
+    /// Encoded ID of an agent app. Returns only the skills the caller turned on for that agent, instead of the caller's own library.
+    /// <paramref name="filter"/> must be <see cref="SkillListFilter.Library"/> (the default).
+    /// A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass an app ID.
+    /// </param>
     /// <param name="cancellationToken"></param>
     Task<SkillListResponse> List(
         SkillListFilter? filter = null,
@@ -92,6 +97,7 @@ public interface ISlackbotSkillsApi
         int limit = 100,
         string? cursor = null,
         string? customCategoryId = null,
+        string? appId = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -171,6 +177,7 @@ public class SlackbotSkillsApi(ISlackApiClient client) : ISlackbotSkillsApi
         int limit = 100,
         string? cursor = null,
         string? customCategoryId = null,
+        string? appId = null,
         CancellationToken cancellationToken = default
     ) =>
         client.Post<SkillListResponse>("slackbot.skills.list", new Args
@@ -179,7 +186,8 @@ public class SlackbotSkillsApi(ISlackApiClient client) : ISlackbotSkillsApi
                 { "category", category },
                 { "limit", limit },
                 { "cursor", cursor },
-                { "custom_category_id", customCategoryId }
+                { "custom_category_id", customCategoryId },
+                { "app_id", appId }
             }, cancellationToken);
 
     public async Task<Skill> Update(

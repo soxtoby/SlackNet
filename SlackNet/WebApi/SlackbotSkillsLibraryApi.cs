@@ -17,8 +17,12 @@ public interface ISlackbotSkillsLibraryApi
     /// See the <a href="https://docs.slack.dev/reference/methods/slackbot.skills.library.add/">Slack documentation</a> for more information.
     /// </remarks>
     /// <param name="skillId">Skill to turn on for the caller.</param>
+    /// <param name="appId">
+    /// Encoded ID of an agent app. Turns the skill on for that agent only, leaving the caller's own library unchanged.
+    /// A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass an app ID.
+    /// </param>
     /// <param name="cancellationToken"></param>
-    Task Add(string skillId, CancellationToken cancellationToken = default);
+    Task Add(string skillId, string? appId = null, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Turns a skill off for the caller, the same as the personal library toggle in Slackbot.
@@ -32,15 +36,27 @@ public interface ISlackbotSkillsLibraryApi
     /// See the <a href="https://docs.slack.dev/reference/methods/slackbot.skills.library.remove/">Slack documentation</a> for more information.
     /// </remarks>
     /// <param name="skillId">Skill to turn off for the caller.</param>
+    /// <param name="appId">
+    /// Encoded ID of an agent app. Turns the skill off for that agent only, leaving the caller's own library unchanged.
+    /// A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass an app ID.
+    /// </param>
     /// <param name="cancellationToken"></param>
-    Task Remove(string skillId, CancellationToken cancellationToken = default);
+    Task Remove(string skillId, string? appId = null, CancellationToken cancellationToken = default);
 }
 
 public class SlackbotSkillsLibraryApi(ISlackApiClient client) : ISlackbotSkillsLibraryApi
 {
-    public Task Add(string skillId, CancellationToken cancellationToken = default) =>
-        client.Post("slackbot.skills.library.add", new Args { { "skill_id", skillId } }, cancellationToken);
+    public Task Add(string skillId, string? appId = null, CancellationToken cancellationToken = default) =>
+        client.Post("slackbot.skills.library.add", new Args
+            {
+                { "skill_id", skillId },
+                { "app_id", appId }
+            }, cancellationToken);
 
-    public Task Remove(string skillId, CancellationToken cancellationToken = default) =>
-        client.Post("slackbot.skills.library.remove", new Args { { "skill_id", skillId } }, cancellationToken);
+    public Task Remove(string skillId, string? appId = null, CancellationToken cancellationToken = default) =>
+        client.Post("slackbot.skills.library.remove", new Args
+            {
+                { "skill_id", skillId },
+                { "app_id", appId }
+            }, cancellationToken);
 }
