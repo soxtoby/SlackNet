@@ -22,6 +22,7 @@
 - `ListItemsApi.List` takes a view ID, to list only the items a list view shows, in its order.
 - `ManagedAppDeleted` event, which Slack sends to a manager app when one of its managed apps is deleted.
 - `ManagedAppPermissionType.SpecificUsers`, with user and user group IDs for `AppsManagedPermissionsApi.Set`, to let only the members and user groups you list interact with a managed app.
+- `RichTextChannel.TabId` and `FromLlm`, `RichTextUser.FromLlm`, `RichTextLink.FromLlm`, `IsSlackUrl` and `Truncated`, `RichTextDate.Timezone`, `Url` and `Fallback`, and `RichTextEmoji.Style`.
 - `RichTextInput.MinLines` and `MaxLines`, which set how many lines the input shows before scrolling.
 - `SlackbotFeedbackApi`, which lists the feedback people in an organization gave Slackbot, as `SlackbotFeedback`, with the rated conversation's `SlackbotFeedbackMessage`s when the person shared it.
 - `SlackbotSkillSetsApi`, `SlackbotSkillSetsItemsApi` and `SlackbotSkillSetsLibraryApi`, which create, update, delete, list and get Slackbot skill sets, as `SkillSet`s with their skills as `SkillSetItem`s, add skills to and remove them from a set, and add sets to or remove them from the caller's library.
