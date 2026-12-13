@@ -17,6 +17,8 @@ namespace SlackNet;
 public interface ISlackApiClient
 {
     IAdminAnalyticsApi AdminAnalytics { get; }
+    IAdminAnalyticsChannelsApi AdminAnalyticsChannels { get; }
+    IAdminAnalyticsMembersApi AdminAnalyticsMembers { get; }
     IAdminAnalyticsMessagesApi AdminAnalyticsMessages { get; }
     IAdminAnalyticsSlackbotApi AdminAnalyticsSlackbot { get; }
     IAdminAppsApi AdminApps { get; }
@@ -281,6 +283,8 @@ public class SlackApiClient : ISlackApiClient
             };
 
     public IAdminAnalyticsApi AdminAnalytics => new AdminAnalyticsApi(this, _jsonSettings);
+    public IAdminAnalyticsChannelsApi AdminAnalyticsChannels => new AdminAnalyticsChannelsApi(this);
+    public IAdminAnalyticsMembersApi AdminAnalyticsMembers => new AdminAnalyticsMembersApi(this);
     public IAdminAnalyticsMessagesApi AdminAnalyticsMessages => new AdminAnalyticsMessagesApi(this);
     public IAdminAnalyticsSlackbotApi AdminAnalyticsSlackbot => new AdminAnalyticsSlackbotApi(this);
     public IAdminAppsApi AdminApps => new AdminAppsApi(this);

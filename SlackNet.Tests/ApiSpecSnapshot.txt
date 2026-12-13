@@ -1,8 +1,52 @@
+admin.analytics.channels.activity arg token (required) {"type":"string","subtype":"auth"}
+admin.analytics.channels.activity arg date {"schema":"date"}
+admin.analytics.channels.activity arg team_id {"type":"string","subtype":"team","schema":"workspace_id"}
+admin.analytics.channels.activity arg privacy {"type":"string","default":"public","enum":["public","private","all"]}
+admin.analytics.channels.activity arg channel_ids {"type":"array","items":{"type":"string","schema":"channel_id"}}
+admin.analytics.channels.activity arg cursor {"type":"string"}
+admin.analytics.channels.activity arg limit {"type":"integer","default":100}
+admin.analytics.channels.activity output date (required) {"schema":"date"}
+admin.analytics.channels.activity output available_date_range (required) {"type":"object","required":["start_date","end_date"],"properties":{"start_date":{"schema":"date"},"end_date":{"schema":"date"}}}
+admin.analytics.channels.activity output channels (required) {"schema":"channel_activity"}
+admin.analytics.channels.activity output total_count (required) {"type":"integer"}
+admin.analytics.channels.activity output response_metadata {"type":"object","required":["next_cursor"],"properties":{"next_cursor":{"type":"string"}}}
+admin.analytics.channels.metadata arg token (required) {"type":"string","subtype":"auth"}
+admin.analytics.channels.metadata arg team_id {"type":"string","subtype":"team","schema":"workspace_id"}
+admin.analytics.channels.metadata arg privacy {"type":"string","default":"public","enum":["public","private","all"]}
+admin.analytics.channels.metadata arg query {"type":"string"}
+admin.analytics.channels.metadata arg cursor {"type":"string"}
+admin.analytics.channels.metadata arg limit {"type":"integer","default":100}
+admin.analytics.channels.metadata output date (required) {"schema":"date"}
+admin.analytics.channels.metadata output channels (required) {"schema":"channel_metadata"}
+admin.analytics.channels.metadata output total_count (required) {"type":"integer"}
+admin.analytics.channels.metadata output response_metadata {"type":"object","required":["next_cursor"],"properties":{"next_cursor":{"type":"string"}}}
 admin.analytics.getFile arg token (required) {"type":"string","subtype":"auth"}
 admin.analytics.getFile arg date {"schema":"date"}
 admin.analytics.getFile arg type (required) {"type":"string"}
 admin.analytics.getFile arg metadata_only {"type":"boolean","default":"false"}
 admin.analytics.getFile output null
+admin.analytics.members.activity arg token (required) {"type":"string","subtype":"auth"}
+admin.analytics.members.activity arg date {"schema":"date"}
+admin.analytics.members.activity arg team_id {"type":"string","subtype":"team","schema":"workspace_id"}
+admin.analytics.members.activity arg member_types {"type":"array","items":{"type":"string","enum":["regular_members","single_channel_guests","multi_channel_guests","frontline_members","org_owners","org_admins","workspace_owners","workspace_admins","invited"]}}
+admin.analytics.members.activity arg user_ids {"type":"array","items":{"type":"string","schema":"user_id"}}
+admin.analytics.members.activity arg cursor {"type":"string"}
+admin.analytics.members.activity arg limit {"type":"integer","default":100}
+admin.analytics.members.activity output date (required) {"schema":"date"}
+admin.analytics.members.activity output available_date_range (required) {"type":"object","required":["start_date","end_date"],"properties":{"start_date":{"schema":"date"},"end_date":{"schema":"date"}}}
+admin.analytics.members.activity output members (required) {"schema":"member_activity"}
+admin.analytics.members.activity output total_count (required) {"type":"integer"}
+admin.analytics.members.activity output response_metadata {"type":"object","required":["next_cursor"],"properties":{"next_cursor":{"type":"string"}}}
+admin.analytics.members.metadata arg token (required) {"type":"string","subtype":"auth"}
+admin.analytics.members.metadata arg include_deactivated_since {"schema":"date"}
+admin.analytics.members.metadata arg team_id {"type":"string","subtype":"team","schema":"workspace_id"}
+admin.analytics.members.metadata arg member_types {"type":"array","items":{"type":"string","enum":["regular_members","single_channel_guests","multi_channel_guests","frontline_members","org_owners","org_admins","workspace_owners","workspace_admins","invited"]}}
+admin.analytics.members.metadata arg query {"type":"string"}
+admin.analytics.members.metadata arg cursor {"type":"string"}
+admin.analytics.members.metadata arg limit {"type":"integer","default":100}
+admin.analytics.members.metadata output members (required) {"schema":"member_metadata"}
+admin.analytics.members.metadata output total_count (required) {"type":"integer"}
+admin.analytics.members.metadata output response_metadata {"type":"object","required":["next_cursor"],"properties":{"next_cursor":{"type":"string"}}}
 admin.analytics.messages.activity arg token (required) {"type":"string","subtype":"auth"}
 admin.analytics.messages.activity arg channel (required) {"type":"string","subtype":"channel"}
 admin.analytics.messages.activity arg oldest_ts {"type":"string","subtype":"timestamp"}

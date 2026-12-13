@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `AdminAnalyticsChannelsApi`, which gets an organization's or workspace's daily channel activity metrics and channel metadata, as `ChannelActivity` and `ChannelMetadata`, filtered by `AnalyticsChannelPrivacy`.
+- `AdminAnalyticsMembersApi`, which gets an organization's or workspace's daily member activity metrics and member profile metadata, as `MemberActivity` and `MemberMetadata`, filtered by `AnalyticsMemberType`. Its `Activity` and `Metadata` together replace `AdminAnalyticsApi.GetMemberAnalytics`.
 - `AgentsConversationsApi.SetListView`, `SetPullRequestView` and `SetHtmlFileView`, which attach a Slack List, a GitHub pull request or an uploaded HTML file to a code channel as a view, with `AgentViewType.List` and `AgentViewType.PullRequest`, and `AgentViewResponse.PrUrl` and `ListId`.
 - `AgentsConversationsApi.SetDiffView` takes a view key and name, to create keyed diffs with their own tabs.
 - `AgentView.Type`, `Name`, `PrUrl` and `OwnerBotUserId`.

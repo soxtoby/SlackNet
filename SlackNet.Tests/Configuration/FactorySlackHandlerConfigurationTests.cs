@@ -983,6 +983,8 @@ public abstract class FactorySlackHandlerConfigurationTests<TConfig> : SlackServ
     protected class TestApiClient : ISlackApiClient
     {
         public IAdminAnalyticsApi AdminAnalytics { get; }
+        public IAdminAnalyticsChannelsApi AdminAnalyticsChannels { get; }
+        public IAdminAnalyticsMembersApi AdminAnalyticsMembers { get; }
         public IAdminAnalyticsMessagesApi AdminAnalyticsMessages { get; }
         public IAdminAnalyticsSlackbotApi AdminAnalyticsSlackbot { get; }
         public IAdminAppsApi AdminApps { get; }

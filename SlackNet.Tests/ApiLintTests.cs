@@ -241,6 +241,8 @@ public class ApiLintTests
             { typeof(AuthPolicyEntityType?), _ => null },
             { typeof(IEnumerable<RestrictedSubject>), _ => Enumerable.Empty<RestrictedSubject>() },
             { typeof(IEnumerable<ConversationSearchType>), _ => Enumerable.Empty<ConversationSearchType>() },
+            { typeof(AnalyticsChannelPrivacy?), _ => null },
+            { typeof(IEnumerable<AnalyticsMemberType>), _ => Enumerable.Empty<AnalyticsMemberType>() },
             { typeof(ConversationSearchSort?), _ => null },
             { typeof(ConversationPermission), _ => null },
             { typeof(UserConnectionStatus), _ => UserConnectionStatus.Connected },
@@ -388,6 +390,8 @@ public class ApiLintTests
         public ISlackApiClient WithAccessToken(string accessToken) => this;
 
         public IAdminAnalyticsApi AdminAnalytics { get; }
+        public IAdminAnalyticsChannelsApi AdminAnalyticsChannels { get; }
+        public IAdminAnalyticsMembersApi AdminAnalyticsMembers { get; }
         public IAdminAnalyticsMessagesApi AdminAnalyticsMessages { get; }
         public IAdminAnalyticsSlackbotApi AdminAnalyticsSlackbot { get; }
         public IAdminAppsApi AdminApps { get; }
