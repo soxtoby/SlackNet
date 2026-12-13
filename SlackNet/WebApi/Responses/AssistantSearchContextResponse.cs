@@ -14,6 +14,12 @@ public class AssistantSearchContextResponse
     /// </summary>
     public IList<ContentType> FailedContentTypes { get; set; } = [];
 
+    /// <summary>
+    /// True when this is the last page that can be fetched but more results exist past it.
+    /// <see cref="ResponseMetadata.NextCursor"/> is then empty even though results were cut off; narrow the query to see the rest.
+    /// </summary>
+    public bool PageLimitReached { get; set; }
+
     public ResponseMetadata ResponseMetadata { get; set; } = new();
 }
 
