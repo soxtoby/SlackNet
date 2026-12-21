@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <VersionPrefix>0.20.2</VersionPrefix>
+    <VersionPrefix>0.20.3</VersionPrefix>
     <LangVersion>14</LangVersion>
   </PropertyGroup>
 </Project>

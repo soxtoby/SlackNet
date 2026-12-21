@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.20.3
+
 ### Added
 - `ActionCell`, which puts a button in a `DataTableBlock` cell, with a `RawTextCell` or `RawNumberCell` fallback for clients that don't support it.
 - `PostMessageResponse.SplitMessageTimestamps`, the timestamps of every message posted when Slack splits a long message into several.
@@ -10,6 +12,8 @@
 ### Deprecated
 - `IRtmApi.Start`, which Slack has deprecated. Use `IRtmApi.Connect` instead; `rtm.start` now returns the response from `rtm.connect`.
 - `IRemindersApi`'s methods, which Slack has deprecated because reminders are degraded or non-functional.
+
+Thankyou to @sahidhh for their help with this release 🛠️
 
 ## v0.20.2
 
