@@ -101,7 +101,7 @@ public class SlackChangeDetectionTests
     }
 
     private static readonly Regex BlockKitPageLink = new(@"https://docs\.slack\.dev/reference/block-kit/[a-z-]+/[a-z0-9-]+\.md");
-    private static readonly Regex BlockKitTypeRow = new(@"^`type`\r?\n\r?\n[^\r\n]+\r?\n\r?\n(?<description>[^\r\n]+)", RegexOptions.Multiline);
+    private static readonly Regex BlockKitTypeRow = new(@"^(?:`type`\r?\n\r?\n[^\r\n]+|\*\*`type`\*\*[^\r\n]*)\r?\n\r?\n(?<description>[^\r\n]+(?:\r?\n\r?\nAllowed values: [^\r\n]+)?)", RegexOptions.Multiline);
     private static readonly Regex BlockKitTypeIdentifier = new(@"[`""](?<identifier>[a-z\\_]+)[`""]");
 
     private static readonly string[] MissingBlockExceptions = [
