@@ -5,6 +5,7 @@
 ### Added
 - `ActionCell`, which puts a button in a `DataTableBlock` cell, with a `RawTextCell` or `RawNumberCell` fallback for clients that don't support it.
 - `PostMessageResponse.SplitMessageTimestamps`, the timestamps of every message posted when Slack splits a long message into several.
+- `StaticSelectMenu.ShowSearchInput`, which shows a search input that filters the options as the user types. From January 13, 2027, static select menus that don't set it won't show a search input.
 
 ### Deprecated
 - `IRtmApi.Start`, which Slack has deprecated. Use `IRtmApi.Connect` instead; `rtm.start` now returns the response from `rtm.connect`.
