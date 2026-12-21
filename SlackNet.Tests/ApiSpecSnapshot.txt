@@ -1176,6 +1176,7 @@ chat.postMessage output channel (required) {"schema":"channel"}
 chat.postMessage output ts (required) {"schema":"ts"}
 chat.postMessage output message {"schema":"message"}
 chat.postMessage output is_duplicate {"type":"boolean"}
+chat.postMessage output split_message_timestamps {"type":"array","items":{"schema":"ts"}}
 chat.scheduledMessages.list arg token (required) {"type":"string","subtype":"auth"}
 chat.scheduledMessages.list arg channel {"type":"string","subtype":"channel"}
 chat.scheduledMessages.list arg cursor {"type":"string"}
