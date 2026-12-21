@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- `ActionCell`, which puts a button in a `DataTableBlock` cell, with a `RawTextCell` or `RawNumberCell` fallback for clients that don't support it.
 - `PostMessageResponse.SplitMessageTimestamps`, the timestamps of every message posted when Slack splits a long message into several.
 
 ### Deprecated
