@@ -138,7 +138,7 @@ public class SlackChangeDetectionTests
 
     private static IEnumerable<string> DescribeSpec(string method, JObject spec)
     {
-        if (spec.Value<bool?>("deprecated") == true)
+        if (spec["deprecated"] is JObject or JValue { Value: true })
             yield return $"{method} deprecated";
 
         foreach (var line in DescribeSchema(method, "arg", WithoutIgnoredKeys(spec["args"])))
