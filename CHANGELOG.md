@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Deprecated
+- `IRtmApi.Start`, which Slack has deprecated. Use `IRtmApi.Connect` instead; `rtm.start` now returns the response from `rtm.connect`.
+- `IRemindersApi`'s methods, which Slack has deprecated because reminders are degraded or non-functional.
+
 ## v0.20.2
 
 ### Added

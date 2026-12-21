@@ -17,6 +17,7 @@ public interface IRemindersApi
     /// <param name="time">When this reminder should happen (up to five years from now).</param>
     /// <param name="userId">The user who will receive the reminder. If no user is specified, the reminder will go to user who created it.</param>
     /// <param name="cancellationToken"></param>
+    [Obsolete("Reminder methods are degraded or non-functional.")]
     Task<Reminder> Add(string text, DateTime time, string userId = null, CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -27,6 +28,7 @@ public interface IRemindersApi
     /// <param name="time">When this reminder should happen (up to 24 hours from now).</param>
     /// <param name="userId">The user who will receive the reminder. If no user is specified, the reminder will go to user who created it.</param>
     /// <param name="cancellationToken"></param>
+    [Obsolete("Reminder methods are degraded or non-functional.")]
     Task<Reminder> Add(string text, TimeSpan time, string userId = null, CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -41,6 +43,7 @@ public interface IRemindersApi
     /// </param>
     /// <param name="userId">The user who will receive the reminder. If no user is specified, the reminder will go to user who created it.</param>
     /// <param name="cancellationToken"></param>
+    [Obsolete("Reminder methods are degraded or non-functional.")]
     Task<Reminder> Add(string text, string time, string userId = null, CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -49,6 +52,7 @@ public interface IRemindersApi
     /// <remarks>See the <a href="https://docs.slack.dev/reference/methods/reminders.complete/">Slack documentation</a> for more information.</remarks>
     /// <param name="reminderId">The ID of the reminder to be marked as complete.</param>
     /// <param name="cancellationToken"></param>
+    [Obsolete("Reminder methods are degraded or non-functional.")]
     Task Complete(string reminderId, CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -57,6 +61,7 @@ public interface IRemindersApi
     /// <remarks>See the <a href="https://docs.slack.dev/reference/methods/reminders.delete/">Slack documentation</a> for more information.</remarks>
     /// <param name="reminderId">The ID of the reminder.</param>
     /// <param name="cancellationToken"></param>
+    [Obsolete("Reminder methods are degraded or non-functional.")]
     Task Delete(string reminderId, CancellationToken cancellationToken);
 
     /// <summary>
@@ -65,6 +70,7 @@ public interface IRemindersApi
     /// <remarks>See the <a href="https://docs.slack.dev/reference/methods/reminders.info/">Slack documentation</a> for more information.</remarks>
     /// <param name="reminderId">The ID of the reminder.</param>
     /// <param name="cancellationToken"></param>
+    [Obsolete("Reminder methods are degraded or non-functional.")]
     Task<Reminder> Info(string reminderId, CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -72,6 +78,7 @@ public interface IRemindersApi
     /// </summary>
     /// <remarks>See the <a href="https://docs.slack.dev/reference/methods/reminders.list/">Slack documentation</a> for more information.</remarks>
     /// <param name="cancellationToken"></param>
+    [Obsolete("Reminder methods are degraded or non-functional.")]
     Task<IReadOnlyList<Reminder>> List(CancellationToken cancellationToken = default);
 }
 

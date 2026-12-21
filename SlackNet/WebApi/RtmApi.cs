@@ -1,4 +1,5 @@
 ﻿#nullable disable
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using SlackNet.Events;
@@ -32,6 +33,7 @@ public interface IRtmApi
     /// <param name="includeLocale">Set this to true to receive the locale for users and channels.</param>
     /// <param name="noLatest">Exclude latest timestamps for channels, groups, mpims, and ims. Automatically sets <paramref name="noUnreads"/> to False.</param>
     /// <param name="cancellationToken"></param>
+    [Obsolete("Use Connect instead. Since September 27, 2022, calls to rtm.start get the response from rtm.connect.")]
     Task<StartResponse> Start(
         bool simpleLatest = false,
         bool noUnreads = false,

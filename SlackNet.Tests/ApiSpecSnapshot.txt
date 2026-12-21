@@ -1846,6 +1846,7 @@ reactions.remove arg file_comment {"type":"string","subtype":"file_comment"}
 reactions.remove arg channel {"type":"string","subtype":"channel"}
 reactions.remove arg timestamp {"type":"string","subtype":"timestamp"}
 reactions.remove output null
+reminders.add deprecated
 reminders.add arg token (required) {"type":"string","subtype":"auth"}
 reminders.add arg text (required) {"type":"string"}
 reminders.add arg time (required) {"type":"string"}
@@ -1853,18 +1854,22 @@ reminders.add arg user {"type":"string","subtype":"user"}
 reminders.add arg team_id {"type":"string","subtype":"team"}
 reminders.add arg recurrence {"type":"object","schema":""}
 reminders.add output reminder (required) {"schema":"reminder"}
+reminders.complete deprecated
 reminders.complete arg token (required) {"type":"string","subtype":"auth"}
 reminders.complete arg reminder (required) {"type":"string","subtype":"reminder"}
 reminders.complete arg team_id {"type":"string","subtype":"team"}
 reminders.complete output null
+reminders.delete deprecated
 reminders.delete arg token (required) {"type":"string","subtype":"auth"}
 reminders.delete arg reminder (required) {"type":"string","subtype":"reminder"}
 reminders.delete arg team_id {"type":"string","subtype":"team"}
 reminders.delete output null
+reminders.info deprecated
 reminders.info arg token (required) {"type":"string","subtype":"auth"}
 reminders.info arg reminder (required) {"type":"string","subtype":"reminder"}
 reminders.info arg team_id {"type":"string","subtype":"team"}
 reminders.info output reminder (required) {"schema":"reminder"}
+reminders.list deprecated
 reminders.list arg token (required) {"type":"string","subtype":"auth"}
 reminders.list arg team_id {"type":"string","subtype":"team"}
 reminders.list output reminders {"type":"array","items":{"schema":"reminder"}}
@@ -1874,6 +1879,7 @@ rtm.connect arg presence_sub {"default":true,"type":"boolean"}
 rtm.connect output url (required) {"type":"string","format":"uri"}
 rtm.connect output self (required) {"required":["id","name"],"type":"object","properties":{"id":{"schema":"user_id"},"name":{"type":"string"}}}
 rtm.connect output team (required) {"required":["id","name","domain"],"type":"object","properties":{"domain":{"type":"string"},"id":{"schema":"workspace_id"},"name":{"type":"string"},"enterprise_id":{"schema":"enterprise_id"},"enterprise_name":{"schema":"enterprise_name"}}}
+rtm.start deprecated
 rtm.start arg token (required) {"type":"string","subtype":"auth"}
 rtm.start arg simple_latest {"type":"boolean"}
 rtm.start arg no_unreads {"type":"boolean"}
