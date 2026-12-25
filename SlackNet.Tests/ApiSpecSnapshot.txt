@@ -968,6 +968,7 @@ assistant.search.context output results (required) {"type":"object","properties"
 assistant.search.context output response_metadata {"type":"object","required":["next_cursor"],"properties":{"next_cursor":{"type":"string"},"warnings":{"type":"array","items":{"type":"string"}}}}
 assistant.search.context output failed_content_types {"type":"array","items":{"type":"string","enum":["messages","files","channels","users"]}}
 assistant.search.context output page_limit_reached {"type":"boolean"}
+assistant.search.context output search_request_id {"type":"string"}
 assistant.search.info arg token (required) {"type":"string","subtype":"auth"}
 assistant.search.info output is_ai_search_enabled (required) {"type":"boolean"}
 assistant.threads.setStatus arg token (required) {"type":"string","subtype":"auth"}

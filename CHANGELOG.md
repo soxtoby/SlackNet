@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- `AssistantSearchContextResponse.SearchRequestId`, an opaque identifier for the search response.
+
 ## v0.20.3
 
 ### Added

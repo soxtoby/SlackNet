@@ -20,6 +20,11 @@ public class AssistantSearchContextResponse
     /// </summary>
     public bool PageLimitReached { get; set; }
 
+    /// <summary>
+    /// Opaque identifier for this search response. Reserved for future use; don't parse it or rely on its format.
+    /// </summary>
+    public string? SearchRequestId { get; set; }
+
     public ResponseMetadata ResponseMetadata { get; set; } = new();
 }
 
