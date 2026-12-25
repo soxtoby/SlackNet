@@ -304,6 +304,7 @@ public class ApiLintTests
             { typeof(AgentSessionStatus?), _ => null },
             { typeof(TaskDisplayMode?), _ => null },
             { typeof(SkillListFilter?), _ => null },
+            { typeof(SkillPurpose?), _ => null },
             { typeof(SkillSetListFilter?), _ => null },
             { typeof(SkillAutoEnabledStatus?), _ => null },
             { typeof(SkillSort?), _ => null },

@@ -65,8 +65,12 @@ public interface ISlackbotSkillsApi
     /// </summary>
     /// <remarks>See the <a href="https://docs.slack.dev/reference/methods/slackbot.skills.info/">Slack documentation</a> for more information.</remarks>
     /// <param name="skillId">Skill to fetch: a canvas file ID or a <c>builtin:</c> reference.</param>
+    /// <param name="purpose">
+    /// Why the caller is reading the skill: <see cref="SkillPurpose.Run"/> to follow its instructions now,
+    /// <see cref="SkillPurpose.Reference"/> to read it without running it. Omitted means unknown.
+    /// </param>
     /// <param name="cancellationToken"></param>
-    Task<Skill> Info(string skillId, CancellationToken cancellationToken = default);
+    Task<Skill> Info(string skillId, SkillPurpose? purpose = null, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Lists Slackbot skills from the caller's point of view.
@@ -167,8 +171,12 @@ public class SlackbotSkillsApi(ISlackApiClient client) : ISlackbotSkillsApi
     public Task Delete(string skillId, CancellationToken cancellationToken = default) =>
         client.Post("slackbot.skills.delete", new Args { { "skill_id", skillId } }, cancellationToken);
 
-    public async Task<Skill> Info(string skillId, CancellationToken cancellationToken = default) =>
-        (await client.Post<SkillResponse>("slackbot.skills.info", new Args { { "skill_id", skillId } }, cancellationToken).ConfigureAwait(false))
+    public async Task<Skill> Info(string skillId, SkillPurpose? purpose = null, CancellationToken cancellationToken = default) =>
+        (await client.Post<SkillResponse>("slackbot.skills.info", new Args
+            {
+                { "skill_id", skillId },
+                { "purpose", purpose }
+            }, cancellationToken).ConfigureAwait(false))
         .Skill;
 
     public Task<SkillListResponse> List(

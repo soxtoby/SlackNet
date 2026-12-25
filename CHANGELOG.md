@@ -4,6 +4,7 @@
 
 ### Added
 - `AssistantSearchContextResponse.SearchRequestId`, an opaque identifier for the search response.
+- `SlackbotSkillsApi.Info` takes a `SkillPurpose`, which says whether the skill is being read to run it or only for reference.
 
 ## v0.20.3
 
